@@ -1,0 +1,609 @@
+{
+  "schema_version": 2,
+  "target": "ClosedStringFourPointPositivity23",
+  "discipline": "physics",
+  "sources_sha256": "5b0f8bda8fea3173063922c2947eafd30f39ff122eccf1cdfb245eed423325f7",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 531,
+    "compared_theorems": 17,
+    "supporting": 514,
+    "note": "axiom_reports counts the standalone #print axioms queries in ClosedStringFourPointPositivity23/Verify.lean, not all declarations in the project; some project declarations lack standalone #print axioms queries."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "Up to positive constants and an overall sign convention, Q_{N,r}^k, with t = N(x-1)/2, is the residue at a massive pole of the following four-point tree amplitudes",
+      "lean_theorem": "ClosedStringFourPointPositivity23.amplitude_residues",
+      "lean_statement_sha256": "1919125cfe0d6dfae2d0ffb2bc94e70c98296282e9279c6eaf7eab79b31435f0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ClosedStringFourPointPositivity23.amplitude_residues (proved in ClosedStringFourPointPositivity23/Amplitudes.lean) establishes all four punctured-neighborhood complex residue limits for ClosedStringFourPointPositivity23.openSuperstring (s -> N, N >= 3, multiplier s - N), ClosedStringFourPointPositivity23.openBosonic (s -> N - 4, N >= 5, multiplier N - 4 - s), ClosedStringFourPointPositivity23.closedTypeII (s -> N, N >= 3, multiplier s - N), and ClosedStringFourPointPositivity23.closedBosonic (s -> N - 4, N >= 5, multiplier N - 4 - s), yielding a strictly positive t-independent real constant times ClosedStringFourPointPositivity23.Q N r ^ k evaluated at x = 1 + 2 * t / N for every non-integer complex t, matching C1 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "\"Define real numbers c_{N,l}(D) = c^{(k,r)}_{N,l}(D) by Q_{N,r}(x)^k = sum_{l=0}^{kd} c_{N,l}(D) C_l^{((D-3)/2)}(x).\" and \"Within the expansion all other coefficients vanish by parity. Coefficients above degree `kd` vanish by degree.\"",
+      "lean_theorem": "ClosedStringFourPointPositivity23.partial_wave_expansion",
+      "lean_statement_sha256": "cf5196c56d3aa267aeb57c8b067116d260e0605df1c43da320d3dd088180d302",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.partial_wave_expansion_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.partial_wave_expansion (proved in ClosedStringFourPointPositivity23/Expansion.lean) proves for all natural numbers k, r, N and all real D > 3 that ClosedStringFourPointPositivity23.Q N r ^ k expands over 0 <= l <= k * (N + 1 - 2 * r) in ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l with coefficients ClosedStringFourPointPositivity23.waveCoeff k r N D l, that these coefficients are unique, that coefficients with ¬ ClosedStringFourPointPositivity23.Allowed k r N l vanish, and that ClosedStringFourPointPositivity23.LevelPos k r N D holds iff every allowed coefficient is nonnegative, matching C2 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "For k = 1, r = 1, N = 5 and real D > 3 the coefficient of spin 0 equals (9D^2 - 250D + 1616)/(625(D^2 - 1)). It is positive for D < 10.23, negative for 10.24 < D < 17.54 and positive for D > 17.55. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.one_spin_not_monotone",
+      "lean_statement_sha256": "0bbc73c414eb877673ab52894be4413c48bf2bd0132b6b580e9f4c56e4ca06fd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.one_spin_not_monotone_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.one_spin_not_monotone (proved in ClosedStringFourPointPositivity23/Expansion.lean) establishes for every real D > 3 that ClosedStringFourPointPositivity23.waveCoeff 1 1 5 D 0 = (9 * D ^ 2 - 250 * D + 1616) / (625 * (D ^ 2 - 1)) (with strictly positive denominator for D > 3) and proves positivity on 3 < D < 10.23, negativity on 10.24 < D < 17.54, and positivity on D > 17.55, matching C3 in the informal claim ledger verbatim with no cited external theorem premises."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "At the levels \"N = 2r-1 and N = 2r (d = 0, 1)\", \"no coefficient is negative for any D > 3\".",
+      "lean_theorem": "ClosedStringFourPointPositivity23.excluded_levels",
+      "lean_statement_sha256": "178a00982a63b08e1b04d6bbe71e67e2644311bae4d72ff73cf30b394917efa4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.excluded_levels_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.excluded_levels (proved in ClosedStringFourPointPositivity23/Expansion.lean) proves ClosedStringFourPointPositivity23.LevelPos k r N D for k = 1 or k = 2, r >= 1, N = 2 * r - 1 or N = 2 * r, and every real D > 3; combined with ClosedStringFourPointPositivity23.partial_wave_expansion this states that no partial-wave coefficient is negative for any D > 3, matching C4 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "\"For every N >= 2r+1, D_N^{(k,r)} is finite. Level N is not positive in any dimension D > D_N^{(k,r)}, and it is positive in every dimension 3 < D <= D_N^{(k,r)}.\" and \"The condition \"some allowed spin has a negative coefficient\" is monotone in D (part 1 of the Theorem).\"",
+      "lean_theorem": "ClosedStringFourPointPositivity23.critical_dimension",
+      "lean_statement_sha256": "c0e4db7e37c4c183ec892bb99843d2ba312b88325f3bc4d61d66075181590ba5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.critical_dimension_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.critical_dimension (proved in ClosedStringFourPointPositivity23/Monotone.lean) proves for k = 1 or k = 2, r >= 1, and N >= 2 * r + 1 that some D > 3 fails ClosedStringFourPointPositivity23.LevelPos k r N D (so ClosedStringFourPointPositivity23.Dcrit k r N is a finite real infimum bounded below by 3), that ClosedStringFourPointPositivity23.LevelPos k r N D fails for all D > ClosedStringFourPointPositivity23.Dcrit k r N and holds for all 3 < D <= ClosedStringFourPointPositivity23.Dcrit k r N, that positivity descends downward in D > 3 (equivalently, failure is monotone in D), and that ClosedStringFourPointPositivity23.Dcrit k r N is the greatest positive D > 3 whenever any positive D > 3 exists, matching C5 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "For fixed r >= 1, as N tends to infinity, with L = log N + gamma: for k = 2, D_N = 8rL + 4 zeta(2) r/L + (4 zeta(3) r - 5 zeta(4) r^2)/L^2 + O(1/L^3); for k = 1, D_N = 2rL + 2 + 2(zeta(2) r + zeta(3) r^2)/L + (4 zeta(3) r + 5 zeta(4) r^2 + 2(3 zeta(5) - zeta(2) zeta(3)) r^3)/L^2 + O(1/L^3). Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.asymptotic_law",
+      "lean_statement_sha256": "47af93bd536c051091a1e18a3df054396b0ef4247c3ea9818b65964f18d92559",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.asymptotic_law_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.asymptotic_law (proved in ClosedStringFourPointPositivity23/Laws.lean) proves for every fixed r >= 1, as N -> infinity, both big-O asymptotic estimates for ClosedStringFourPointPositivity23.Dcrit 2 r N and ClosedStringFourPointPositivity23.Dcrit 1 r N in powers of 1 / ClosedStringFourPointPositivity23.Lam N through order 1 / ClosedStringFourPointPositivity23.Lam N ^ 2 with error O(1 / ClosedStringFourPointPositivity23.Lam N ^ 3), matching every coefficient, sign, and zeta factor (ClosedStringFourPointPositivity23.zetaVal 2, 3, 4, 5) of C6 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "\"There are polynomials A_j^{(k)}(r), j = 1, 2, ..., with coefficients in the ring Q[zeta(2), zeta(3), zeta(4), ...], such that for every fixed integer J >= 0\" the critical dimension is `8 r Lam + sum_{j=1}^{J} A_j^{(2)}(r) Lam^{-j} + O(Lam^{-J-1})` for `k = 2` and `2 r Lam + 2 + sum_{j=1}^{J} A_j^{(1)}(r) Lam^{-j} + O(Lam^{-J-1})` for `k = 1`.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.full_expansion",
+      "lean_statement_sha256": "4add68e1345f171eec1d48cd59f72f9dfd1e23a860c18216ac0f9e11c30898a3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ClosedStringFourPointPositivity23.full_expansion (proved in ClosedStringFourPointPositivity23/Laws.lean) constructs two universal sequences of polynomials A, B : N -> Polynomial R (quantified outside r and J, hence independent of r, J, and N) whose coefficients lie in the Q-subalgebra of R generated by {ClosedStringFourPointPositivity23.zetaVal s | 2 <= s}, and proves for every integer r >= 1 and J >= 0 that ClosedStringFourPointPositivity23.Dcrit 2 r N and ClosedStringFourPointPositivity23.Dcrit 1 r N satisfy the full asymptotic expansions in 1 / ClosedStringFourPointPositivity23.Lam N up to O(1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)), matching C7 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "In particular, for every fixed r, D_N^{(2,r)} = 8r(log N+gamma) + O(1/log N) and D_N^{(1,r)} = 2r(log N+gamma) + 2 + O(1/log N), the error 1/log N is of the true order, and D_N^{(2,r)}/D_N^{(1,r)} -> 4. The critical dimension of level N is asymptotic to 8 log N for Type II, 16 log N for the bosonic closed string, 2 log N for the open superstring and 4 log N for the open bosonic string.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.leading_law",
+      "lean_statement_sha256": "2ac5bbc68c925eec8f2b74103d4d39ade7da65045e82ac3ca123a4d59cb1519c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.leading_law_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.leading_law (proved in ClosedStringFourPointPositivity23/Laws.lean) proves for every fixed r >= 1 that ClosedStringFourPointPositivity23.Dcrit 2 r N - 8 * r * (Real.log N + Real.eulerMascheroniConstant) and ClosedStringFourPointPositivity23.Dcrit 1 r N - (2 * r * (Real.log N + Real.eulerMascheroniConstant) + 2) are both Theta(1 / Real.log N) (giving both the O(1 / log N) bound and true order), that ClosedStringFourPointPositivity23.Dcrit 2 r N / ClosedStringFourPointPositivity23.Dcrit 1 r N -> 4, and asymptotic equivalences ClosedStringFourPointPositivity23.Dcrit 2 r N ~ 8 * r * Real.log N and ClosedStringFourPointPositivity23.Dcrit 1 r N ~ 2 * r * Real.log N (whose r = 1, 2 cases give 8, 16, 2, 4 log N), matching C8 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "We prove D_N = 8(log N + 0.5772...) + O(1/log N) for Type II closed strings, and 2(log N + 0.5772...) + 2 + O(1/log N) for open superstrings, with a full expansion in inverse powers of log N. So in any fixed dimension only finitely many levels can fail.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+      "lean_statement_sha256": "5af5f22852319238dd001775cd335b4cf033e1db9dc47d94b40203fd5efc0d7b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ClosedStringFourPointPositivity23.per_level_critical_dimension (proved in ClosedStringFourPointPositivity23/Consequences.lean) proves the r = 1 leading laws ClosedStringFourPointPositivity23.Dcrit 2 1 N - 8 * ClosedStringFourPointPositivity23.Lam N = O(1 / Real.log N) and ClosedStringFourPointPositivity23.Dcrit 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + 2) = O(1 / Real.log N), full asymptotic expansions to all orders J in inverse powers of ClosedStringFourPointPositivity23.Lam N = Real.log N + Real.eulerMascheroniConstant (which is algebraically equivalent to an expansion in inverse powers of Real.log N by expanding (Real.log N + Real.eulerMascheroniConstant)^(-j), as C9 in the informal claim ledger specifies), and finiteness of {N : N | 1 <= N ∧ ¬ ClosedStringFourPointPositivity23.LevelPos k 1 N D} for k = 1 or k = 2 and every D > 3, matching C9 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C10",
+      "informal_statement": "For each k in {1,2}, r >= 1 and each real D > 3, only finitely many pairs (N,l) have c_{N,l}(D) < 0. Hence inf_N D_N^{(k,r)} is attained at some level.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.finitely_many_violations",
+      "lean_statement_sha256": "bb8bd194a2fa58d48fe4ce188cf13e86d828a38859f120ad688517f51cec6ce6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.finitely_many_violations_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.finitely_many_violations (proved in ClosedStringFourPointPositivity23/Consequences.lean) proves for k = 1 or k = 2 and r >= 1 that for every real D > 3 both the set of violating pairs (N, l) with N >= 2 * r + 1, ClosedStringFourPointPositivity23.Allowed k r N l, and ClosedStringFourPointPositivity23.waveCoeff k r N D l < 0 (covering all negative coefficients because non-allowed ones vanish by ClosedStringFourPointPositivity23.partial_wave_expansion) and ClosedStringFourPointPositivity23.violatingLevels k r D are finite, and that ClosedStringFourPointPositivity23.Dcrit k r N attains its minimum over N >= 2 * r + 1 at some level N_0 >= 2 * r + 1, matching C10 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C11",
+      "informal_statement": "Let V(D) be the number of levels N >= 2r+1 that are not positive in dimension D, and, when V(D) > 0, let N_max(D) be the largest such level. If V(D) = 0 there is no such level and N_max(D) is not defined; for all sufficiently large D one has V(D) > 0. As D -> infinity with r fixed, both equal exp( D/(8r) - gamma - 4 zeta(2) r/D + O(1/D^2) ) (k=2), exp( (D-2)/(2r) - gamma - 2r( zeta(2) + zeta(3) r )/D + O(1/D^2) ) (k=1).",
+      "lean_theorem": "ClosedStringFourPointPositivity23.counting_violating_levels",
+      "lean_statement_sha256": "812808782813d82cd56321a246d32408c6c92a807d5d0a06da5ee45c4473c109",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.counting_violating_levels_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.counting_violating_levels (proved in ClosedStringFourPointPositivity23/Consequences.lean) proves for every fixed r >= 1 that there are four O(1 / D ^ 2) error terms equating both (ClosedStringFourPointPositivity23.violatingLevels k r D).ncard and sSup (ClosedStringFourPointPositivity23.violatingLevels k r D) for k = 2 and k = 1 to the exact exponentials as D -> +infinity; because ClosedStringFourPointPositivity23.violatingLevels k r D is finite for D > 3 by ClosedStringFourPointPositivity23.finitely_many_violations and Real.exp is strictly positive, the equalities simultaneously establish that the count is positive (nonempty) for all sufficiently large D and that .ncard and sSup equal V(D) and N_max(D), matching C11 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C12",
+      "informal_statement": "For all large N, at D = D_N^{(2,r)} at least one allowed coefficient vanishes, and every allowed coefficient that vanishes there has spin l = 2 sqrt(rN) Lam ( 1 + zeta(2)/Lam^2 + O(1/Lam^3) ).",
+      "lean_theorem": "ClosedStringFourPointPositivity23.critical_spin",
+      "lean_statement_sha256": "b54a86fa5c697e6b42c6c3e4fc4b85b65871d8dbbe725173145d889c6f743d52",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.critical_spin_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.critical_spin (proved in ClosedStringFourPointPositivity23/Consequences.lean) proves for every fixed r >= 1 that there is a uniform constant K such that for all sufficiently large N there exists an allowed spin l with ClosedStringFourPointPositivity23.waveCoeff 2 r N (ClosedStringFourPointPositivity23.Dcrit 2 r N) l = 0, and every such allowed vanishing spin satisfies l = 2 * sqrt(r * N) * ClosedStringFourPointPositivity23.Lam N * (1 + ClosedStringFourPointPositivity23.zetaVal 2 / ClosedStringFourPointPositivity23.Lam N ^ 2 + epsilon) with |epsilon| <= K / ClosedStringFourPointPositivity23.Lam N ^ 3, matching C12 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C13a",
+      "informal_statement": "The summary goes on: \"We prove D_N = 8(log N + 0.5772...) + O(1/log N) for Type II closed strings, and 2(log N + 0.5772...) + 2 + O(1/log N) for open superstrings, with a full expansion in inverse powers of log N. So in any fixed dimension only finitely many levels can fail.\"",
+      "lean_theorem": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+      "lean_statement_sha256": "08ac448aa5d0b68c3b786aafcc7ab55a93e4860ee8c047768fe72de16690519f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ClosedStringFourPointPositivity23.largest_dimension_superstrings (proved in ClosedStringFourPointPositivity23/LargestDimension.lean) proves the supremum-defined ClosedStringFourPointPositivity23.Dsup counterpart of ClosedStringFourPointPositivity23.per_level_critical_dimension for r = 1: both O(1 / Real.log N) leading laws, full expansions to all orders J in inverse powers of ClosedStringFourPointPositivity23.Lam N (algebraically equivalent to inverse powers of Real.log N as stated in C13 of the informal claim ledger), and finiteness of failing levels N >= 1 for k = 1 or k = 2 and every D > 3, matching the first Lean item of C13 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C13b",
+      "informal_statement": "For k in {1, 2}, r >= 1 and every N >= 2r + 1, let E_N be the supremum of the real D > 3 in which level N is positive. Level N is positive in dimension E_N, and E_N > 3, so E_N is the largest such D; E_N equals D_N; and E_N is at least 5. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.largest_dimension",
+      "lean_statement_sha256": "551eee8880e94a128479daf9a448f15e6f623a29587efbd75bd35691fad0be0f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.largest_dimension_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.largest_dimension (proved in ClosedStringFourPointPositivity23/LargestDimension.lean) proves for k = 1 or k = 2, r >= 1, and every N >= 2 * r + 1 that ClosedStringFourPointPositivity23.Dsup k r N is the greatest element of {D : R | 3 < D ∧ ClosedStringFourPointPositivity23.LevelPos k r N D} (equivalent via ClosedStringFourPointPositivity23.partial_wave_expansion to nonnegativity of all allowed Gegenbauer coefficients), that ClosedStringFourPointPositivity23.Dsup k r N = ClosedStringFourPointPositivity23.Dcrit k r N, and that 5 <= ClosedStringFourPointPositivity23.Dsup k r N, matching the second Lean item of C13 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C14a",
+      "informal_statement": "For fixed r >= 1, as N tends to infinity, with L = log N + gamma: for k = 2, E_N = 8rL + 4 zeta(2) r/L + (4 zeta(3) r - 5 zeta(4) r^2)/L^2 + O(1/L^3); for k = 1, E_N = 2rL + 2 + 2(zeta(2) r + zeta(3) r^2)/L + (4 zeta(3) r + 5 zeta(4) r^2 + 2(3 zeta(5) - zeta(2) zeta(3)) r^3)/L^2 + O(1/L^3). Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative. E_N is the supremum of the real D > 3 in which level N is positive.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law",
+      "lean_statement_sha256": "839895a9e87d83a37e4fe1b0522137d98a3eb95c3559fa9919d75c13bc9bc974",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.largest_dimension_asymptotic_law_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law (proved in ClosedStringFourPointPositivity23/LargestDimension.lean) proves for every r >= 1 the asymptotic expansion of ClosedStringFourPointPositivity23.Dsup 2 r N and ClosedStringFourPointPositivity23.Dsup 1 r N through order 1 / ClosedStringFourPointPositivity23.Lam N ^ 2 with error O(1 / ClosedStringFourPointPositivity23.Lam N ^ 3), directly matching and strictly implying the leading O(1 / log N) asymptotic law of C14 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C14b",
+      "informal_statement": "There are two sequences of polynomials A_j and B_j in r, with coefficients in the ring generated over the rationals by zeta(2), zeta(3), and so on, such that for fixed integers r >= 1 and J >= 0, as N tends to infinity, with L = log N + gamma: E_N is 8rL plus the sum of A_j(r)/L^j over 1 <= j <= J for k = 2, and 2rL + 2 plus the sum of B_j(r)/L^j over 1 <= j <= J for k = 1, both up to O(1/L^(J+1)). Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative. E_N is the supremum of the real D > 3 in which level N is positive.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.largest_dimension_full_expansion",
+      "lean_statement_sha256": "f10f38e8958528c4b0bf4045f2b093fd9b818712b01e11a2d8e0c572972635f0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ClosedStringFourPointPositivity23.largest_dimension_full_expansion (proved in ClosedStringFourPointPositivity23/LargestDimension.lean) proves the full asymptotic expansion of ClosedStringFourPointPositivity23.Dsup 2 r N and ClosedStringFourPointPositivity23.Dsup 1 r N in 1 / ClosedStringFourPointPositivity23.Lam N to every order J >= 0 for every fixed r >= 1 with universal polynomial coefficients over Q[ClosedStringFourPointPositivity23.zetaVal 2, ClosedStringFourPointPositivity23.zetaVal 3, ...], matching C14 in the informal claim ledger with no cited external theorem premises."
+    },
+    {
+      "id": "C15",
+      "informal_statement": "For every natural number k, every r >= 1 and every N >= 2r + 1, level N is positive in every real dimension D with 3 < D <= 5. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative.",
+      "lean_theorem": "ClosedStringFourPointPositivity23.positive_up_to_five",
+      "lean_statement_sha256": "bc2da849ba6b9a72e887d23f1c1ac128f062c9985af801c467b5739bf0b7c2e1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ClosedStringFourPointPositivity23.Sanity.positive_up_to_five_nonvacuous",
+      "justification": "ClosedStringFourPointPositivity23.positive_up_to_five (proved in ClosedStringFourPointPositivity23/LowDimension.lean) proves ClosedStringFourPointPositivity23.LevelPos k r N D for every natural number power k, every r >= 1, every N >= 2 * r + 1, and every real D with 3 < D <= 5, matching C15 in the informal claim ledger with no cited external theorem premises."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ClosedStringFourPointPositivity23.closedBosonic",
+      "discipline": "physics",
+      "canonical_reference": "Virasoro, \"Alternative constructions of crossing-symmetric amplitudes with Regge behavior\", Physical Review 177 (1969), 2309-2311; Shapiro, \"Electrostatic analogue for the Virasoro model\", Physics Letters B 33 (1970), 361-362; Arkani-Hamed, Eberhardt, Huang and Mizera, \"On Unitarity of Tree-Level String Amplitudes\", arXiv:2201.11575; stated in this work, Section \"Definitions\".",
+      "restrictions": [
+        "The bosonic entries have four external tachyons."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "restriction_excerpts": [
+        "For bosonic strings the external states are tachyons."
+      ],
+      "fidelity": "qualified",
+      "notes": "Defines the four-tachyon tree-level Virasoro-Shapiro amplitude for complex s and t via (Complex.Gamma (-1 - s) / Complex.Gamma (2 + s)) * (Complex.Gamma (-1 - t) / Complex.Gamma (2 + t)) * (Complex.Gamma (-1 - (-4 - s - t)) / Complex.Gamma (2 + (-4 - s - t))) with u = -4 - s - t. The definition places no hypothesis on s or t and inherits Mathlib's Complex.Gamma (which returns 0 at non-positive integers) and total complex division (where z / 0 = 0, matching the entire function 1 / Gamma(z) at non-positive integers). The pole condition 5 <= N and non-integer constraint ∀ m : Z, t ≠ m are supplied by ClosedStringFourPointPositivity23.amplitude_residues rather than this definition."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.closedTypeII",
+      "discipline": "physics",
+      "canonical_reference": "Green, Schwarz and Witten, Superstring Theory, Vol. 1, Chapter 7; Arkani-Hamed, Eberhardt, Huang and Mizera, \"On Unitarity of Tree-Level String Amplitudes\", arXiv:2201.11575; stated in this work, Section \"Definitions\".",
+      "restrictions": [
+        "The superstring entries are the scalar factors with the momentum and polarization factors removed."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "restriction_excerpts": [
+        "The superstring entries are the scalar factors with the momentum and polarization factors removed.",
+        "The scalar factor `∏_{z = s, t, u} Γ(-z) / Γ(1 + z)` of the Type II closed string amplitude"
+      ],
+      "fidelity": "qualified",
+      "notes": "Defines the scalar factor of the Type II closed superstring tree amplitude for complex s and t via (Complex.Gamma (-s) / Complex.Gamma (1 + s)) * (Complex.Gamma (-t) / Complex.Gamma (1 + t)) * (Complex.Gamma (-(-s - t)) / Complex.Gamma (1 + (-s - t))) with u = -s - t, omitting kinematic momentum and polarization factors. The definition imposes no hypothesis on s or t and inherits Mathlib's Complex.Gamma (0 at non-positive integers) and total complex division (z / 0 = 0). The level bound 3 <= N and non-integer hypothesis ∀ m : Z, t ≠ m are assumed in ClosedStringFourPointPositivity23.amplitude_residues, not in this definition."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.openBosonic",
+      "discipline": "physics",
+      "canonical_reference": "Veneziano, \"Construction of a crossing-symmetric, Regge-behaved amplitude for linearly rising trajectories\", Nuovo Cimento A 57 (1968), 190-197; Arkani-Hamed, Eberhardt, Huang and Mizera, \"On Unitarity of Tree-Level String Amplitudes\", arXiv:2201.11575; stated in this work, Section \"Definitions\".",
+      "restrictions": [
+        "The open amplitudes use a single ordering.",
+        "The bosonic entries have four external tachyons."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "restriction_excerpts": [
+        "The open amplitudes use a single ordering.",
+        "For bosonic strings the external states are tachyons."
+      ],
+      "fidelity": "qualified",
+      "notes": "Defines the single-ordered four-tachyon open bosonic (Veneziano) tree amplitude for complex s and t via Complex.Gamma (-1 - s) * Complex.Gamma (-1 - t) / Complex.Gamma (-2 - s - t) with u = -4 - s - t. The definition places no hypothesis on s or t and inherits Mathlib's Complex.Gamma (0 at non-positive integers) and total complex division (z / 0 = 0). The level bound 5 <= N and non-integer hypothesis ∀ m : Z, t ≠ m are imposed by ClosedStringFourPointPositivity23.amplitude_residues rather than by this definition."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.Q",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work, Section \"Definitions\" (extending the normalized string residue polynomials for r = 1, 2 in Arkani-Hamed, Eberhardt, Huang and Mizera, \"On Unitarity of Tree-Level String Amplitudes\", arXiv:2201.11575).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.Q N r in Polynomial R as the finite product over j in Finset.Icc r (N - r) of (Polynomial.X - Polynomial.C (((N : R) - 2 * (j : R)) / (N : R))). The definition assumes nothing about the natural numbers N and r: it uses truncated natural subtraction N - r (so Finset.Icc r (N - r) is empty and the product equals 1 whenever N - r < r) and total real division by (N : R) (so at N = 0, r = 0 Lean's 0 / 0 = 0 gives Polynomial.X, whereas for N = 0, r >= 1 the product is empty and equals 1). Lower bounds such as 1 <= r and 2 * r + 1 <= N (or 3 <= N, 5 <= N) are assumed in theorems such as ClosedStringFourPointPositivity23.critical_dimension, ClosedStringFourPointPositivity23.excluded_levels, and ClosedStringFourPointPositivity23.amplitude_residues."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.openSuperstring",
+      "discipline": "physics",
+      "canonical_reference": "Green, Schwarz and Witten, Superstring Theory, Vol. 1, Chapter 7; Arkani-Hamed, Eberhardt, Huang and Mizera, \"On Unitarity of Tree-Level String Amplitudes\", arXiv:2201.11575; stated in this work, Section \"Definitions\".",
+      "restrictions": [
+        "The open amplitudes use a single ordering.",
+        "The superstring entries are the scalar factors with the momentum and polarization factors removed."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "restriction_excerpts": [
+        "The open amplitudes use a single ordering.",
+        "The superstring entries are the scalar factors with the momentum and polarization factors removed.",
+        "The scalar factor `Γ(-s) Γ(-t) / Γ(1 - s - t)` of the ordered open superstring amplitude."
+      ],
+      "fidelity": "qualified",
+      "notes": "Defines the scalar factor of the single-ordered open superstring tree amplitude for complex s and t via Complex.Gamma (-s) * Complex.Gamma (-t) / Complex.Gamma (1 - s - t) with u = -s - t, omitting kinematic momentum and polarization factors. The definition places no hypothesis on s or t and inherits Mathlib's Complex.Gamma (0 at non-positive integers) and total complex division (z / 0 = 0). The level cutoff 3 <= N and non-integer constraint ∀ m : Z, t ≠ m are supplied by ClosedStringFourPointPositivity23.amplitude_residues rather than this definition."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.LevelPos",
+      "discipline": "physics",
+      "canonical_reference": "Arkani-Hamed, Eberhardt, Huang and Mizera, \"On Unitarity of Tree-Level String Amplitudes\", arXiv:2201.11575 (partial-wave positivity of massive residues); specific predicate defined by this work, Section \"Definitions\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.LevelPos k r N D as the proposition that there exists a sequence c : N -> R such that ClosedStringFourPointPositivity23.Q N r ^ k equals the sum over l in Finset.range (k * (N + 1 - 2 * r) + 1) of Polynomial.C (c l) * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l and 0 <= c l for all l <= k * (N + 1 - 2 * r). The definition places no hypothesis on k, r, N, or D: it uses truncated natural subtraction N + 1 - 2 * r (which truncates to 0 when N + 1 < 2 * r), divides D - 3 by the nonzero constant 2, allows arbitrary real D, and requires only the existence of such a sequence c without asserting uniqueness or constraining c l for l > k * (N + 1 - 2 * r). The hypothesis 3 < D is assumed in ClosedStringFourPointPositivity23.partial_wave_expansion, which proves uniqueness of the coefficients c l for l <= k * (N + 1 - 2 * r) under 3 < D."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.geg",
+      "discipline": "physics",
+      "canonical_reference": "NIST Digital Library of Mathematical Functions (DLMF), Chapter 18 (18.9 and 18.12, ultraspherical/Gegenbauer polynomials); Szegő, Orthogonal Polynomials, Chapter IV; stated in this work, Section \"Definitions\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the Gegenbauer polynomial ClosedStringFourPointPositivity23.geg lam l in Polynomial R for arbitrary real lam and natural number l by the three-term recurrence ClosedStringFourPointPositivity23.geg lam 0 = 1, ClosedStringFourPointPositivity23.geg lam 1 = Polynomial.C (2 * lam) * Polynomial.X, and ClosedStringFourPointPositivity23.geg lam (n + 2) = Polynomial.C (2 * ((n : R) + 1 + lam) / ((n : R) + 2)) * Polynomial.X * ClosedStringFourPointPositivity23.geg lam (n + 1) - Polynomial.C (((n : R) + 2 * lam) / ((n : R) + 2)) * ClosedStringFourPointPositivity23.geg lam n. The denominator (n : R) + 2 is at least 2 for every natural number n, so division by zero cannot occur. The definition itself assumes nothing about lam (allowing lam <= 0, where for instance ClosedStringFourPointPositivity23.geg 0 l = 0 for l >= 1); the hypothesis 3 < D (giving 0 < (D - 3) / 2) is supplied by ClosedStringFourPointPositivity23.partial_wave_expansion and the other partial-wave theorems."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.Allowed",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work, Section \"Definitions\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.Allowed k r N l as the conjunction l <= k * (N + 1 - 2 * r) ∧ l % 2 = k * (N + 1 - 2 * r) % 2 over natural numbers k, r, N, l. The definition carries no lower-bound hypothesis on k, r, or N and uses truncated natural subtraction N + 1 - 2 * r (which equals 0 whenever N + 1 < 2 * r, making l = 0 the sole value satisfying the predicate in that case) together with natural-number remainder mod 2. The role of ClosedStringFourPointPositivity23.Allowed in the partial-wave expansion under 3 < D is proved in ClosedStringFourPointPositivity23.partial_wave_expansion."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.waveCoeff",
+      "discipline": "physics",
+      "canonical_reference": "Arkani-Hamed, Eberhardt, Huang and Mizera, \"On Unitarity of Tree-Level String Amplitudes\", arXiv:2201.11575 (Gegenbauer partial-wave expansion of massive residues); specific family defined by this work, Section \"Definitions\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.waveCoeff k r N D l by applying Classical.epsilon to the predicate fun c : N ->_0 R => ClosedStringFourPointPositivity23.Q N r ^ k = c.sum (fun i a => Polynomial.C a * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) i) and evaluating the resulting finitely supported function at l. The definition places no hypothesis on k, r, N, D, or l and divides D - 3 by the nonzero constant 2: whenever at least one finitely supported function c : N ->_0 R satisfies the equality, Classical.epsilon selects a witness satisfying it (with the choice among witnesses unspecified if more than one exists), and whenever no such c exists, Classical.epsilon returns an unspecified element of N ->_0 R. Existence and uniqueness of the finitely supported expansion for 0 < (D - 3) / 2 (equivalently 3 < D) are given by ClosedStringFourPointPositivity23.eq_sum_geg_iff, and the hypothesis 3 < D is assumed in ClosedStringFourPointPositivity23.partial_wave_expansion, ClosedStringFourPointPositivity23.one_spin_not_monotone, and ClosedStringFourPointPositivity23.finitely_many_violations."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.Dcrit",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work, Section \"Definitions\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.Dcrit k r N as sInf {D : R | 3 < D ∧ ¬ ClosedStringFourPointPositivity23.LevelPos k r N D}. The definition carries no hypothesis on k, r, or N; in Mathlib, real sInf returns the default value 0 if the set is empty (which happens, for instance, at excluded levels N = 2 * r - 1 or N = 2 * r where ClosedStringFourPointPositivity23.excluded_levels proves ClosedStringFourPointPositivity23.LevelPos k r N D for all 3 < D). Nonemptiness of the set for k = 1 or k = 2, 1 <= r, and 2 * r + 1 <= N is proved in ClosedStringFourPointPositivity23.critical_dimension."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.zetaVal",
+      "discipline": "physics",
+      "canonical_reference": "NIST Digital Library of Mathematical Functions (DLMF), Chapter 25 (25.2, Riemann zeta function); stated in this work, Section \"Definitions\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.zetaVal s for any natural number s as (riemannZeta (s : C)).re. The definition carries no lower-bound hypothesis on s, so it also assigns real values at s = 0 (namely -1 / 2) and s = 1 (the real part of Mathlib's junk value for riemannZeta 1). For 2 <= s, riemannZeta (s : C) is real (established in ClosedStringFourPointPositivity23.zetaVal_ofReal); the theorems ClosedStringFourPointPositivity23.full_expansion and ClosedStringFourPointPositivity23.largest_dimension_full_expansion restrict the generator set to 2 <= s, and ClosedStringFourPointPositivity23.asymptotic_law, ClosedStringFourPointPositivity23.counting_violating_levels, ClosedStringFourPointPositivity23.critical_spin, and ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law evaluate it at s in {2, 3, 4, 5}."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.Lam",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work, Section \"Definitions\" (combining the natural logarithm and Euler's constant gamma, NIST Digital Library of Mathematical Functions (DLMF), 5.2.3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.Lam N for any natural number N as Real.log (N : R) + Real.eulerMascheroniConstant. The definition places no lower bound on N; at N = 0, Mathlib defines Real.log 0 = 0, yielding ClosedStringFourPointPositivity23.Lam 0 = Real.eulerMascheroniConstant, and the definition itself does not assert positivity or nonvanishing of ClosedStringFourPointPositivity23.Lam N. The asymptotic theorems ClosedStringFourPointPositivity23.asymptotic_law, ClosedStringFourPointPositivity23.full_expansion, ClosedStringFourPointPositivity23.per_level_critical_dimension, ClosedStringFourPointPositivity23.critical_spin, ClosedStringFourPointPositivity23.largest_dimension_superstrings, ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law, and ClosedStringFourPointPositivity23.largest_dimension_full_expansion evaluate ClosedStringFourPointPositivity23.Lam along Filter.atTop, where it tends to +infinity."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.violatingLevels",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work, Section \"Consequences\" (Consequence 2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.violatingLevels k r D as the subset {N : N | 2 * r + 1 <= N ∧ ¬ ClosedStringFourPointPositivity23.LevelPos k r N D} of N. The definition imposes no hypothesis on k, r, or D, and does not itself assert that this set is finite or nonempty. Finiteness under k = 1 or k = 2, 1 <= r, and 3 < D is proved in ClosedStringFourPointPositivity23.finitely_many_violations, and eventual nonemptiness and asymptotic growth as D -> +infinity for 1 <= r are proved in ClosedStringFourPointPositivity23.counting_violating_levels."
+    },
+    {
+      "decl": "ClosedStringFourPointPositivity23.Dsup",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work, summary and Challenge.lean (Section 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ClosedStringFourPointPositivity23.Dsup k r N as sSup {D : R | 3 < D ∧ ClosedStringFourPointPositivity23.LevelPos k r N D}. The definition carries no hypothesis on k, r, or N; in Mathlib, real sSup returns the default value 0 if the set is empty or unbounded above (for instance at excluded levels N = 2 * r - 1 or N = 2 * r, where ClosedStringFourPointPositivity23.excluded_levels makes the set unbounded above). Attainment as the greatest element of {D : R | 3 < D ∧ ClosedStringFourPointPositivity23.LevelPos k r N D} and the lower bound 5 <= ClosedStringFourPointPositivity23.Dsup k r N under k = 1 or k = 2, 1 <= r, and 2 * r + 1 <= N are proved in ClosedStringFourPointPositivity23.largest_dimension."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Allowed",
+      "kind": "modulo_operator",
+      "justification": "In ClosedStringFourPointPositivity23.Allowed, l % 2 = k * (N + 1 - 2 * r) % 2 acts on natural numbers to express standard parity matching between spin l and degree k * (N + 1 - 2 * r), with no signed-remainder ambiguity."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Allowed",
+      "kind": "nat_truncating_sub",
+      "justification": "In ClosedStringFourPointPositivity23.Allowed, the truncated natural subtraction N + 1 - 2 * r agrees with ClosedStringFourPointPositivity23.Q_natDegree for all N and r (returning 0 when N + 1 < 2 * r, where ClosedStringFourPointPositivity23.Q N r = 1 has degree 0) and does not truncate whenever N >= 2 * r - 1."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Dcrit",
+      "kind": "junk_value_api",
+      "justification": "ClosedStringFourPointPositivity23.Dcrit uses real sInf, which returns 0 on an empty set; ClosedStringFourPointPositivity23.critical_dimension proves nonemptiness of {D : R | 3 < D ∧ ¬ ClosedStringFourPointPositivity23.LevelPos k r N D} (and it is bounded below by 3) for k = 1 or k = 2, 1 <= r, and 2 * r + 1 <= N, ruling out the junk value on the domain of every theorem about ClosedStringFourPointPositivity23.Dcrit."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Dsup",
+      "kind": "junk_value_api",
+      "justification": "ClosedStringFourPointPositivity23.Dsup uses real sSup, which returns 0 on an empty or unbounded set; ClosedStringFourPointPositivity23.largest_dimension proves IsGreatest {D : R | 3 < D ∧ ClosedStringFourPointPositivity23.LevelPos k r N D} (ClosedStringFourPointPositivity23.Dsup k r N) and 5 <= ClosedStringFourPointPositivity23.Dsup k r N for k = 1 or k = 2, 1 <= r, and 2 * r + 1 <= N, ruling out both junk cases."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Lam",
+      "kind": "junk_value_api",
+      "justification": "ClosedStringFourPointPositivity23.Lam uses Real.log (N : R), which takes the junk value 0 at N = 0; every asymptotic theorem involving ClosedStringFourPointPositivity23.Lam acts under Filter.atTop (where N >= 1 eventually and ClosedStringFourPointPositivity23.Lam N -> +infinity), and ClosedStringFourPointPositivity23.Sanity.Lam_pos checks N = 1."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.LevelPos",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.LevelPos, the sole real division is (D - 3) / 2, whose denominator 2 is strictly nonzero."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.LevelPos",
+      "kind": "nat_truncating_sub",
+      "justification": "In ClosedStringFourPointPositivity23.LevelPos, the truncated natural subtraction N + 1 - 2 * r matches the degree of ClosedStringFourPointPositivity23.Q N r for all N and r by ClosedStringFourPointPositivity23.Q_natDegree and does not truncate for N >= 2 * r - 1."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Q",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.Q, real division by (N : R) occurs inside a product over j in Finset.Icc r (N - r); for 1 <= N the divisor is strictly positive, for N = 0 and 1 <= r the index set is empty (product 1), and for N = 0, r = 0 Lean's 0 / 0 = 0 gives Polynomial.X (matching ClosedStringFourPointPositivity23.Q_natDegree). ClosedStringFourPointPositivity23.excluded_levels, ClosedStringFourPointPositivity23.critical_dimension, ClosedStringFourPointPositivity23.positive_up_to_five, ClosedStringFourPointPositivity23.largest_dimension, and ClosedStringFourPointPositivity23.amplitude_residues all supply 1 <= r and 2 * r - 1 <= N (hence 1 <= N)."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Q",
+      "kind": "nat_truncating_sub",
+      "justification": "In ClosedStringFourPointPositivity23.Q, the truncated natural subtraction N - r makes Finset.Icc r (N - r) empty (giving polynomial 1 of degree 0) whenever N < 2 * r and matches exact integer subtraction for all N >= r (in particular all N >= 2 * r - 1 with 1 <= r)."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.amplitude_residues",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.amplitude_residues, complex division by (N : C) occurs under 3 <= N (r = 1) or 5 <= N (r = 2), so (N : C) != 0 in all four conjuncts."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.amplitude_residues",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on complex subtraction s - (N : C) and (N : C) - 4 - s in ClosedStringFourPointPositivity23.amplitude_residues; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.asymptotic_law",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.asymptotic_law, divisions by ClosedStringFourPointPositivity23.Lam N, ClosedStringFourPointPositivity23.Lam N ^ 2, and ClosedStringFourPointPositivity23.Lam N ^ 3 occur inside =O[Filter.atTop], where ClosedStringFourPointPositivity23.Lam N -> +infinity and is strictly positive eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.asymptotic_law",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction in ClosedStringFourPointPositivity23.asymptotic_law; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.closedBosonic",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.closedBosonic, complex divisions by Complex.Gamma (2 + s), Complex.Gamma (2 + t), and Complex.Gamma (2 + (-4 - s - t)) use Mathlib's total z / 0 = 0, which matches the entire analytic continuation of 1 / Gamma(z) at non-positive integers; in ClosedStringFourPointPositivity23.amplitude_residues the hypotheses 5 <= N and ∀ m : Z, t ≠ m keep the punctured neighborhood away from non-positive integer arguments of the t- and u-channel Gamma denominators."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.closedTypeII",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.closedTypeII, complex divisions by Complex.Gamma (1 + s), Complex.Gamma (1 + t), and Complex.Gamma (1 + (-s - t)) use Mathlib's total z / 0 = 0, matching the entire function 1 / Gamma(z) at non-positive integers; in ClosedStringFourPointPositivity23.amplitude_residues the hypotheses 3 <= N and ∀ m : Z, t ≠ m keep all denominator Gamma factors well-behaved on a punctured neighborhood of s = N."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.counting_violating_levels",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.counting_violating_levels, divisions by 8 * r, 2 * r, D, and D ^ 2 occur under 1 <= r and Filter.atTop on D : R, where every denominator is strictly positive eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.counting_violating_levels",
+      "kind": "junk_value_api",
+      "justification": "In ClosedStringFourPointPositivity23.counting_violating_levels, Set.ncard and sSup on ClosedStringFourPointPositivity23.violatingLevels k r D act under Filter.atTop on D : R; ClosedStringFourPointPositivity23.finitely_many_violations proves finiteness for all D > 3, and the proved equalities to Real.exp (...) > 0 force the sets to be nonempty eventually, so .ncard is the exact finite count V(D) and sSup is the exact maximum N_max(D)."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.counting_violating_levels",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction in ClosedStringFourPointPositivity23.counting_violating_levels; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.critical_spin",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.critical_spin, divisions by ClosedStringFourPointPositivity23.Lam N ^ 2 and ClosedStringFourPointPositivity23.Lam N ^ 3 occur inside ∀ᶠ N in Filter.atTop, where ClosedStringFourPointPositivity23.Lam N > 0 eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.critical_spin",
+      "kind": "junk_value_api",
+      "justification": "In ClosedStringFourPointPositivity23.critical_spin, Real.sqrt is applied to (r : R) * (N : R), which is nonnegative for all natural numbers r, N (and strictly positive eventually under 1 <= r)."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.excluded_levels",
+      "kind": "nat_truncating_sub",
+      "justification": "In ClosedStringFourPointPositivity23.excluded_levels, the natural subtraction 2 * r - 1 is guarded by the explicit hypothesis 1 <= r, so 2 * r >= 2 > 1 and truncation cannot occur."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.full_expansion",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.full_expansion, divisions by ClosedStringFourPointPositivity23.Lam N ^ j and ClosedStringFourPointPositivity23.Lam N ^ (J + 1) occur inside =O[Filter.atTop], where ClosedStringFourPointPositivity23.Lam N > 0 eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.full_expansion",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction in ClosedStringFourPointPositivity23.full_expansion; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.geg",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.geg, real division in the n + 2 branch is by (n : R) + 2 >= 2, which is strictly positive for every natural number n."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.geg",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on polynomial subtraction in ClosedStringFourPointPositivity23.geg; no Nat subtraction occurs in the definition."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law, divisions by ClosedStringFourPointPositivity23.Lam N, ClosedStringFourPointPositivity23.Lam N ^ 2, and ClosedStringFourPointPositivity23.Lam N ^ 3 occur inside =O[Filter.atTop], where ClosedStringFourPointPositivity23.Lam N > 0 eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction in ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_full_expansion",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.largest_dimension_full_expansion, divisions by ClosedStringFourPointPositivity23.Lam N ^ j and ClosedStringFourPointPositivity23.Lam N ^ (J + 1) occur inside =O[Filter.atTop], where ClosedStringFourPointPositivity23.Lam N > 0 eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_full_expansion",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction in ClosedStringFourPointPositivity23.largest_dimension_full_expansion; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.largest_dimension_superstrings, divisions by Real.log (N : R), ClosedStringFourPointPositivity23.Lam N ^ j, and ClosedStringFourPointPositivity23.Lam N ^ (J + 1) occur inside =O[Filter.atTop], where all denominators are strictly positive eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+      "kind": "junk_value_api",
+      "justification": "In ClosedStringFourPointPositivity23.largest_dimension_superstrings, Real.log (N : R) is evaluated inside =O[Filter.atTop], where N >= 2 eventually and Real.log (N : R) > 0, so the junk value at N = 0 does not affect the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction in ClosedStringFourPointPositivity23.largest_dimension_superstrings; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.leading_law",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.leading_law, divisions by Real.log N and ClosedStringFourPointPositivity23.Dcrit 1 r N occur inside =Θ[Filter.atTop] and Filter.Tendsto along Filter.atTop, where both denominators tend to +infinity and are strictly positive eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.leading_law",
+      "kind": "junk_value_api",
+      "justification": "In ClosedStringFourPointPositivity23.leading_law, Real.log N is evaluated exclusively under Filter.atTop asymptotic predicates (=Θ[Filter.atTop], Asymptotics.IsEquivalent Filter.atTop), where N >= 2 eventually so Real.log 0 is irrelevant."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.leading_law",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction in ClosedStringFourPointPositivity23.leading_law; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.one_spin_not_monotone",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.one_spin_not_monotone, the real division has denominator 625 * (D ^ 2 - 1), which is strictly positive (> 5000) under the explicit hypothesis 3 < D."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.openBosonic",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.openBosonic, complex division by Complex.Gamma (-2 - s - t) uses Mathlib's total z / 0 = 0, matching the entire function 1 / Gamma(z) at non-positive integers; in ClosedStringFourPointPositivity23.amplitude_residues the hypotheses 5 <= N and ∀ m : Z, t ≠ m ensure the denominator is well-behaved on a punctured neighborhood of s = N - 4."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.openSuperstring",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.openSuperstring, complex division by Complex.Gamma (1 - s - t) uses Mathlib's total z / 0 = 0, matching the entire function 1 / Gamma(z) at non-positive integers; in ClosedStringFourPointPositivity23.amplitude_residues the hypotheses 3 <= N and ∀ m : Z, t ≠ m ensure the denominator is well-behaved on a punctured neighborhood of s = N."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.partial_wave_expansion",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.partial_wave_expansion, the sole real division is (D - 3) / 2, whose denominator 2 is strictly nonzero."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.partial_wave_expansion",
+      "kind": "nat_truncating_sub",
+      "justification": "In ClosedStringFourPointPositivity23.partial_wave_expansion, the truncated natural subtraction N + 1 - 2 * r equals the degree of ClosedStringFourPointPositivity23.Q N r for all N, r : N by ClosedStringFourPointPositivity23.Q_natDegree, so the upper sum bound k * (N + 1 - 2 * r) is exact for all k, r, N : N and never truncates when N >= 2 * r - 1."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.per_level_critical_dimension, divisions by Real.log (N : R), ClosedStringFourPointPositivity23.Lam N ^ j, and ClosedStringFourPointPositivity23.Lam N ^ (J + 1) occur inside =O[Filter.atTop], where every denominator is strictly positive eventually."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+      "kind": "junk_value_api",
+      "justification": "In ClosedStringFourPointPositivity23.per_level_critical_dimension, Real.log (N : R) is evaluated inside =O[Filter.atTop], where N >= 2 eventually so the junk value Real.log 0 does not enter."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction in ClosedStringFourPointPositivity23.per_level_critical_dimension; no Nat subtraction occurs in the statement."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.waveCoeff",
+      "kind": "division_operator",
+      "justification": "In ClosedStringFourPointPositivity23.waveCoeff, the sole real division is (D - 3) / 2, whose denominator 2 is strictly nonzero."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.waveCoeff",
+      "kind": "junk_value_api",
+      "justification": "ClosedStringFourPointPositivity23.waveCoeff uses Classical.epsilon to pick a finitely supported Gegenbauer expansion; for 3 < D, ClosedStringFourPointPositivity23.eq_sum_geg_iff and ClosedStringFourPointPositivity23.partial_wave_expansion prove existence and uniqueness of this expansion so the chosen value is completely determined, and every theorem evaluating ClosedStringFourPointPositivity23.waveCoeff supplies 3 < D (or ClosedStringFourPointPositivity23.Dcrit 2 r N > 3 for large N)."
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.waveCoeff",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag on real subtraction D - 3 in ClosedStringFourPointPositivity23.waveCoeff; no Nat subtraction occurs in the definition."
+    }
+  ]
+}

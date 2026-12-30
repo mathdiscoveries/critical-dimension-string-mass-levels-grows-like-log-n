@@ -1,0 +1,223 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Critical dimension of string mass levels grows like log N",
+  "description": "For integers r>=1, N>=2r+1 let Q=prod_{j=r}^{N-r}(x-(N-2j)/N). For complex nonintegral t the normalized four-point tree residues in x=1+2t/N are Q (ordered open) and Q^2 (closed). We take the open superstring and Type II scalar factors for r=1 and bosonic four-tachyon amplitudes for r=2. For higher r we study only the polynomials. For real D>3 the Gegenbauer coefficients of index (D-3)/2 are nonnegative exactly through D_N. For fixed r, with L=log N+gamma, Lean proves D_N=8rL+O(1/L) for Q^2 and D_N=2rL+2+O(1/L) for Q as N grows, with full inverse-power expansions. Only finitely many levels fail at fixed D. No external hypothesis enters. Positivity at all levels in dimensions 23 and 57 remains undecided here. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/critical-dimension-string-mass-levels-grows-like-log-n",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "string amplitudes",
+    "partial-wave unitarity",
+    "Gegenbauer polynomials",
+    "asymptotic expansions",
+    "hep-th",
+    "math-ph",
+    "math.CA",
+    "MSC 2020: 81T30",
+    "MSC 2020: 33C45",
+    "MSC 2020: 41A60",
+    "MSC 2020: 68V20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25808257",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/critical-dimension-string-mass-levels-grows-like-log-n",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2506.05253",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2211.01611",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.nuclphysb.2023.116094",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.25183",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2502.20372",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2201.11575",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/JHEP02(2022)197",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2207.08855",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/JHEP12(2022)112",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2210.14920",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2408.03362",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1103/PhysRevD.111.086034",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2406.10176",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2403.00906",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/JHEP04(2024)143",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2409.09561",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.21148",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1607.04253",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/JHEP10(2017)026",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2212.00764",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2607.27300",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2303.02149",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/JHEP06(2023)114",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2401.13031",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1103/PhysRevD.110.126024",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.21944908",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.21948867",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.21949957",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24980705",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25459528",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2110.01578",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2412.13368",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0370-2693(87)90302-9",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/tin0d0/grav-smatrix-bootstrap-lean",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.03761",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2512.24474",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

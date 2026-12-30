@@ -1,0 +1,376 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Critical dimension of string mass levels grows like log N"
+  description: "For integers r>=1, N>=2r+1 let Q=prod_{j=r}^{N-r}(x-(N-2j)/N). For complex nonintegral t the normalized four-point tree residues in x=1+2t/N are Q (ordered open) and Q^2 (closed). We take the open superstring and Type II scalar factors for r=1 and bosonic four-tachyon amplitudes for r=2. For higher r we study only the polynomials. For real D>3 the Gegenbauer coefficients of index (D-3)/2 are nonnegative exactly through D_N. For fixed r, with L=log N+gamma, Lean proves D_N=8rL+O(1/L) for Q^2 and D_N=2rL+2+O(1/L) for Q as N grows, with full inverse-power expansions. Only finitely many levels fail at fixed D. No external hypothesis enters. Positivity at all levels in dimensions 23 and 57 remains undecided here. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/critical-dimension-string-mass-levels-grows-like-log-n"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["hep-th", "math-ph", "math.CA"]
+  msc2020: ["81T30", "33C45", "41A60"]
+
+sources:
+  - title: "Critical dimension of string mass levels grows like log N"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25808257"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25808257"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion archive entry with the written proof. Theorems asymptotic_law and full_expansion formalize the paper's threshold law and full expansion. The low-dimensional positivity result positive_up_to_five and the attainment of the supremum in largest_dimension are additions described in sources/lean-proof.md under 'The largest positive dimension'. The law was not found in the searches recorded in sources/litsearch.md. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/critical-dimension-string-mass-levels-grows-like-log-n."
+  - title: "The Veneziano Amplitude in any Dimension and a Virasoro-Shapiro Partial Amplitude"
+    authors:
+      - "Christian Baadsgaard Jepsen"
+    id: "https://arxiv.org/abs/2506.05253"
+    type: paper
+    location: "https://arxiv.org/abs/2506.05253"
+    relationship: background
+    author_endorsement: n/a
+    note: "Contains the bound D <= 57 for the bosonic closed string, from the spin-8 partial wave."
+  - title: "Adelic Amplitudes and Intricacies of Infinite Products"
+    authors:
+      - "Christian B. Jepsen"
+    id: "https://arxiv.org/abs/2211.01611"
+    type: paper
+    location: "arXiv:2211.01611, doi:10.1016/j.nuclphysb.2023.116094"
+    relationship: background
+    author_endorsement: n/a
+    note: "States that partial-wave positivity is not violated until the number of spacetime dimensions exceeds 57. Also published as doi:10.1016/j.nuclphysb.2023.116094."
+  - title: "Exact All-Level Positivity of the Bosonic Veneziano Amplitude"
+    authors:
+      - "Qi Chen"
+      - "Yuan Yin"
+    id: "https://arxiv.org/abs/2608.25183"
+    type: paper
+    location: "https://arxiv.org/abs/2608.25183"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Chen and Yin prove positivity of the open bosonic string residues at all levels exactly for 3 < D <= 26. They use the Gegenbauer connection formula in Lemma 5 to descend from dimension 26. Lean derives the formula in repr_geg and uses the same descent argument in levelPos_descend, which gives part four of critical_dimension. For the open bosonic case with N >= 5, positive_up_to_five uses a separate recurrence argument at D = 5 and then applies levelPos_descend for 3 < D <= 5. For N = 3 and 4, excluded_levels gives positivity for every D > 3. The positivity of all levels up to D = 26 is not proved here."
+  - title: "Positivity of the Veneziano Amplitude in Ten Dimensions"
+    authors:
+      - "Gareth Mansfield"
+    id: "https://arxiv.org/abs/2502.20372"
+    type: paper
+    location: "https://arxiv.org/abs/2502.20372"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "On positivity of the open superstring amplitude in ten dimensions. positive_up_to_five proves the positivity of all levels N >= 3 of that amplitude for 3 < D <= 5 again, by another argument. The larger dimensions up to D = 10 are not proved here."
+  - title: "On Unitarity of Tree-Level String Amplitudes"
+    authors:
+      - "Nima Arkani-Hamed"
+      - "Lorenz Eberhardt"
+      - "Yu-tin Huang"
+      - "Sebastian Mizera"
+    id: "https://arxiv.org/abs/2201.11575"
+    type: paper
+    location: "arXiv:2201.11575, doi:10.1007/JHEP02(2022)197"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Equations (1.2) and (1.9) and page 6 give the residue polynomials of the open and closed strings, which amplitude_residues proves again. Table 1 has the coefficient of spin 0 at level 5 of the open superstring, which one_spin_not_monotone proves again in another normalization. Page 6 states that positivity passes to lower dimensions, which critical_dimension proves again. Section 4.1 proves positivity of all levels for D <= 6 (open superstring) and D <= 10 (open bosonic string). positive_up_to_five proves the part 3 < D <= 5 again by another argument, for the levels N >= 2r + 1, and extends it to the polynomials with r >= 3; the larger dimensions are not proved here. Section 4.3.1 expands the open-string coefficients at fixed spin and fixed dimension in powers of 1/log n at large level n. The present result lets the dimension grow with the level, treats all spins at once, and covers closed strings. Also published as doi:10.1007/JHEP02(2022)197."
+  - title: "Properties of infinite product amplitudes: Veneziano, Virasoro, and Coon"
+    authors:
+      - "Nicholas Geiser"
+      - "Lukas W. Lindwasser"
+    id: "https://arxiv.org/abs/2207.08855"
+    type: paper
+    location: "arXiv:2207.08855, doi:10.1007/JHEP12(2022)112"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Equation (2.8) gives the level-3, spin-0 coefficient of the open superstring, and the paper notes that it is negative for dimensions above 10. For real D > 3, Sanity.waveCoeff_level_three proves the formula again in another normalization, as (10 - D)/(9(D - 1)), and Sanity.levelPos_level_three deduces that level 3 of the open superstring is positive exactly when D <= 10. Both are supporting lemmas and not compared theorems. Also published as doi:10.1007/JHEP12(2022)112."
+  - title: "Generalized Veneziano and Virasoro amplitudes"
+    authors:
+      - "Nicholas Geiser"
+      - "Lukas W. Lindwasser"
+    id: "https://arxiv.org/abs/2210.14920"
+    type: paper
+    location: "arXiv:2210.14920"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Version 3 recalls that the level-3, spin-0 coefficient of the Veneziano amplitude is proportional to 10 - d, and studies regions of positivity of generalized amplitudes from their first coefficients. It states no critical dimension of a closed-string level and no law for large levels. For real D > 3, Sanity.waveCoeff_level_three independently derives the spin-0 coefficient of Q_{3,1} as (10 - D)/(9(D - 1)), and Sanity.levelPos_level_three shows that the level is positive exactly when D ≤ 10. The earlier derivation is in arXiv:2207.08855."
+  - title: "Uniqueness Criteria for the Virasoro-Shapiro Amplitude"
+    authors:
+      - "Clifford Cheung"
+      - "Aaron Hillman"
+      - "Grant N. Remmen"
+    id: "https://arxiv.org/abs/2408.03362"
+    type: paper
+    location: "arXiv:2408.03362, doi:10.1103/PhysRevD.111.086034"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "At parameter 2r - 1 and level N - 2r + 2, equations (6) and (7) of Cheung, Hillman and Remmen (arXiv:2408.03362) give Q squared and (27) gives Q, up to positive factors. critical_dimension and asymptotic_law analyse the threshold of these residue polynomials under this change of parameters. Their finite numerical checks concern positivity. Here the large-level law controls the threshold over all spins. Also published as doi:10.1103/PhysRevD.111.086034."
+  - title: "The Shore of Closed-String Gravity: an Exact Unitarity Boundary for the Cheung-Hillman-Remmen Graviton Family"
+    authors:
+      - "Andrei Pluzhnik"
+    id: "https://doi.org/10.5281/zenodo.21944908"
+    type: other
+    location: "https://doi.org/10.5281/zenodo.21944908"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 1 gives the exact dimension up to which the coefficient of the spin two below the top is nonnegative, for closed strings. So every closed-string level N >= 2r + 1 has a finite critical dimension. Lean proves this again, for open and closed strings, in critical_dimension. The work describes linear growth for one trajectory in the Virasoro–Shapiro case. It gives no large-level law for the threshold over all spins."
+  - title: "A Master Positivity Formula for the Cheung-Hillman-Remmen Graviton Family"
+    authors:
+      - "Andrei Pluzhnik"
+    id: "https://doi.org/10.5281/zenodo.21949957"
+    type: other
+    location: "https://doi.org/10.5281/zenodo.21949957"
+    relationship: background
+    author_endorsement: n/a
+    note: "A finite sum for the sign of each closed-string coefficient of positive spin below the top. It states no law for large levels."
+  - title: "Scattering on the Worldvolume: Amplitude Relations in Brower-Goddard String Models"
+    authors:
+      - "N. Emil J. Bjerrum-Bohr"
+      - "Christian Baadsgaard Jepsen"
+    id: "https://arxiv.org/abs/2406.10176"
+    type: paper
+    location: "https://arxiv.org/abs/2406.10176"
+    relationship: background
+    author_endorsement: n/a
+    note: "Defines the critical dimension of a single level, for a family that contains the bosonic open and closed strings, and the paper plots levels 1 to 7. The present result gives its growth at large level for the open and closed superstring and bosonic string."
+  - title: "Positivity of the Hypergeometric Coon Amplitude"
+    authors:
+      - "Bo Wang"
+    id: "https://arxiv.org/abs/2403.00906"
+    type: paper
+    location: "arXiv:2403.00906, doi:10.1007/JHEP04(2024)143"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Table 2 has the coefficient of spin 0 at level 5 of the open superstring (N = 4 there), which one_spin_not_monotone proves again in another normalization. Wang derives Regge-trajectory bounds on the parameters of the hypergeometric Coon amplitude in Section 3.2 and computes critical dimensions of individual Regge trajectories in the superstring limit in Section 4.1.2. Also published as doi:10.1007/JHEP04(2024)143."
+  - title: "On Unitarity of the Hypergeometric Amplitude"
+    authors:
+      - "Gareth Mansfield"
+      - "Marcus Spradlin"
+    id: "https://arxiv.org/abs/2409.09561"
+    type: paper
+    location: "https://arxiv.org/abs/2409.09561"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Section 4.1 states that positivity in one dimension implies positivity in all smaller ones, and formula (A.2) gives the coefficient of the spin two below the top. For the open superstring (r = 1) and the open bosonic string (r = 2) the two together imply that each level N >= 2r + 1 has a finite critical dimension. Lean proves this again in critical_dimension, for open and closed strings, every r >= 1 and every N >= 2r + 1. The paper also discusses large-level asymptotics in which the spin varies with the level."
+  - title: "Regge residues and a limit curve of zeros in meromorphic scattering amplitudes"
+    authors:
+      - "Baptiste Guilleminot"
+      - "Piotr Tourkine"
+    id: "https://arxiv.org/abs/2612.21148"
+    type: paper
+    location: "https://arxiv.org/abs/2612.21148"
+    relationship: background
+    author_endorsement: n/a
+    note: "On residues of meromorphic amplitudes in the Regge regime and the limit curve of their zeros."
+  - title: "Strings from Massive Higher Spins: The Asymptotic Uniqueness of the Veneziano Amplitude"
+    authors:
+      - "Simon Caron-Huot"
+      - "Zohar Komargodski"
+      - "Amit Sever"
+      - "Alexander Zhiboedov"
+    id: "https://arxiv.org/abs/1607.04253"
+    type: paper
+    location: "arXiv:1607.04253, doi:10.1007/JHEP10(2017)026"
+    relationship: background
+    author_endorsement: n/a
+    note: "On the asymptotic uniqueness of the Veneziano amplitude. Also published as doi:10.1007/JHEP10(2017)026."
+  - title: "On unitarity of the Coon amplitude"
+    authors:
+      - "Rishabh Bhardwaj"
+      - "Shounak De"
+      - "Marcus Spradlin"
+      - "Anastasia Volovich"
+    id: "https://arxiv.org/abs/2212.00764"
+    type: paper
+    location: "https://arxiv.org/abs/2212.00764"
+    relationship: background
+    author_endorsement: n/a
+    note: "On positivity of the partial-wave coefficients of the Coon amplitude at fixed spin and in Regge asymptotics."
+  - title: "Analytic Boundaries of Infinite-Spin-Tower Amplitudes from Hidden Zero"
+    authors:
+      - "Long-Qi Shao"
+      - "Alessandro Vichi"
+    id: "https://arxiv.org/abs/2607.27300"
+    type: paper
+    location: "https://arxiv.org/abs/2607.27300"
+    relationship: background
+    author_endorsement: n/a
+    note: "On amplitudes with infinite spin towers, with a numerical scan for critical dimensions."
+  - title: "Cutting the Coon Amplitude"
+    authors:
+      - "Christian Baadsgaard Jepsen"
+    id: "https://arxiv.org/abs/2303.02149"
+    type: paper
+    location: "arXiv:2303.02149, doi:10.1007/JHEP06(2023)114"
+    relationship: background
+    author_endorsement: n/a
+    note: "Evaluates asymptotic partial-wave coefficients of the Coon amplitude numerically. Also published as doi:10.1007/JHEP06(2023)114."
+  - title: "Coon unitarity via partial waves or: how I learned to stop worrying and love the harmonic numbers"
+    authors:
+      - "Konstantinos C. Rigatos"
+      - "Bo Wang"
+    id: "https://arxiv.org/abs/2401.13031"
+    type: paper
+    location: "arXiv:2401.13031, doi:10.1103/PhysRevD.110.126024"
+    relationship: background
+    author_endorsement: n/a
+    note: "On unitarity of the Coon amplitude through its partial waves. Also published as doi:10.1103/PhysRevD.110.126024."
+  - title: "Positivity of the Veneziano Amplitude in D=4"
+    authors:
+      - "Pronobesh Maity"
+    id: "https://arxiv.org/abs/2110.01578"
+    type: paper
+    location: "https://arxiv.org/abs/2110.01578"
+    relationship: background
+    author_endorsement: n/a
+    note: "On the coefficients of the leading Regge trajectory in four dimensions. Only the abstract was read."
+  - title: "Bootstrapping Extremal Scalar Amplitudes With and Without Supersymmetry"
+    authors:
+      - "Justin Berman"
+      - "Henriette Elvang"
+      - "Nicholas Geiser"
+      - "Loki L. Lin"
+    id: "https://arxiv.org/abs/2412.13368"
+    type: paper
+    location: "https://arxiv.org/abs/2412.13368"
+    relationship: background
+    author_endorsement: n/a
+    note: "States that the Type II amplitude is unitary by itself for D <= 23."
+  - title: "Algebraic spectral representation of spherical random fields"
+    authors:
+      - "Simmaco Di Lillo"
+    id: "https://arxiv.org/abs/2612.03761"
+    type: paper
+    location: "arXiv:2612.03761"
+    relationship: background
+    author_endorsement: n/a
+    note: "The spherical harmonic expansion yields nonnegative Gegenbauer weights for the covariance of a centered isotropic field. It does not locate a sign change of the coefficients of a prescribed residue polynomial as the dimension varies."
+  - title: "Tracking S-matrix bounds across dimensions"
+    authors:
+      - "Mehmet Asim Gumus"
+      - "Simon Metayer"
+      - "Piotr Tourkine"
+    id: "https://arxiv.org/abs/2512.24474"
+    type: paper
+    location: "arXiv:2512.24474"
+    relationship: background
+    author_endorsement: n/a
+    note: "The massive scalar bootstrap bounds low-energy observables. The large-dimension saddle at fixed spin does not control the tail of the spin sum. It gives no uniform sign estimate or growth law for the critical dimension of a string level."
+  - title: "The Blades Never Touch the Shore: a Proof for the Second Knife of Closed-String Gravity"
+    authors:
+      - "Andrei Pluzhnik"
+    id: "https://doi.org/10.5281/zenodo.21948867"
+    type: other
+    location: "https://doi.org/10.5281/zenodo.21948867"
+    relationship: background
+    author_endorsement: n/a
+    note: "For the closed family the spin 2n-6 coefficient is nonnegative up to the conjectured bound. This controls one trajectory."
+  - title: "Partial-wave unitarity and closed-string amplitudes"
+    authors:
+      - "Mark Soldate"
+    id: "https://doi.org/10.1016/0370-2693(87)90302-9"
+    type: paper
+    location: "https://doi.org/10.1016/0370-2693(87)90302-9"
+    relationship: background
+    author_endorsement: n/a
+    note: "Soldate studies high-energy partial-wave unitarity of a closed-string four-scalar amplitude. The abstract describes effective one-graviton exchange in the t-channel in the Regge region. Only the abstract was read."
+  - title: "The Quantum Gravity Frontier in Lean 4"
+    authors:
+      - "Dore Valentino"
+    id: "https://doi.org/10.5281/zenodo.24980705"
+    type: other
+    location: "https://doi.org/10.5281/zenodo.24980705"
+    relationship: background
+    author_endorsement: n/a
+    note: "Contains a critical dimension that approaches 23 as a parameter tends to 0."
+  - title: "An exact positivity polygon for two Virasoro-Shapiro satellites in ten dimensions"
+    authors:
+      - "Maria A. Palacios Vilela"
+    id: "https://doi.org/10.5281/zenodo.25459528"
+    type: other
+    location: "https://doi.org/10.5281/zenodo.25459528"
+    relationship: background
+    author_endorsement: n/a
+    note: "Determines the region of positive partial waves for a two-parameter family of satellites in ten dimensions."
+  - title: "grav-smatrix-bootstrap-lean, theory note phase12_string_uniqueness_satellite.md"
+    authors:
+      - "tin0d0"
+    id: "https://github.com/tin0d0/grav-smatrix-bootstrap-lean"
+    type: other
+    location: "https://github.com/tin0d0/grav-smatrix-bootstrap-lean"
+    relationship: background
+    author_endorsement: n/a
+    note: "The note contains a leading large-level behaviour that it marks as not a proof."
+
+related_formalizations:
+  - id: "https://github.com/tin0d0/grav-smatrix-bootstrap-lean"
+    relationship: independent
+    note: "The repository grav-smatrix-bootstrap-lean. Its theory note phase12_string_uniqueness_satellite.md contains a leading large-level behaviour that it marks as not a proof. The present package does not use it, and proves an asymptotic law for the critical dimension of each mass level."
+  - id: "https://doi.org/10.5281/zenodo.24980705"
+    relationship: independent
+    note: "The Quantum Gravity Frontier in Lean 4 (Dore Valentino, 2026). It contains a critical dimension that approaches 23 as a parameter tends to 0. The present package does not use it, and proves an asymptotic law for large mass levels."
+
+status:
+  scope: "All 17 theorems listed in comparator.json are proved in Solution.lean and the library in Lean 4 (v4.35.0, Mathlib v4.35.0) without a cited hypothesis: amplitude_residues, partial_wave_expansion, one_spin_not_monotone, excluded_levels, critical_dimension, asymptotic_law, full_expansion, leading_law, per_level_critical_dimension, finitely_many_violations, counting_violating_levels, critical_spin, positive_up_to_five, largest_dimension, largest_dimension_superstrings, largest_dimension_asymptotic_law, largest_dimension_full_expansion. ClosedStringFourPointPositivity23/Verify.lean prints the axioms of 531 public theorems, 488 in the library modules and 43 in ClosedStringFourPointPositivity23/Sanity.lean. The library and Solution.lean contain no sorry and no native_decide. Challenge.lean holds the 17 statements with placeholder proofs, for the comparison of Solution.lean with Challenge.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "The human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow and curated the repository without writing or refereeing proofs. AI systems carried out the mathematical discovery, wrote the proof and wrote the Lean 4 formalization. Mechanical proof checking is done by the Lean 4 kernel (lake build, the axiom report ClosedStringFourPointPositivity23/Verify.lean and the tests in ClosedStringFourPointPositivity23/Sanity.lean). The package is configured for the Palomar Comparator (comparator.json), but no Palomar Comparator replay has been run."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "The human maintainer built and operated the automated discovery and formalization pipeline. AI systems posed the question, proved the theorem and wrote the Lean 4 library."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. The human maintainer directed problem selection, workflow operation and release curation. AI systems carried out the mathematical discovery, the written proof and the Lean 4 formalization. The Lean 4 kernel performs the mechanical checking. The package is configured for the Palomar Comparator, but no Palomar Comparator replay has been run. No human mathematician has yet refereed the proof. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The critical dimension Dcrit k r N is the infimum of the real D > 3 in which level N is not positive. The theorem critical_dimension shows, for k in {1, 2}, r >= 1 and N >= 2r + 1, that this set is not empty and that Dcrit is also the largest D > 3 in which level N is positive, if there is such a D. By positive_up_to_five there always is one for these k, r and N. Dsup k r N is the supremum of the D > 3 in which level N is positive, and largest_dimension shows that it equals Dcrit k r N for the same k, r and N. The Gegenbauer polynomials are defined by their three-term recurrence instead of the generating function. The coefficient waveCoeff is defined by a choice among the finite Gegenbauer expansions; for D > 3 there is exactly one, by the library theorem eq_sum_geg_iff, and by partial_wave_expansion its coefficients beyond degree k * (N + 1 - 2 * r) vanish. The degree d is the natural number N + 1 - 2 * r, which is N - 2r + 1 for N >= 2r - 1 and r >= 1. The zeta value zetaVal s is the real part of the Riemann zeta function of Mathlib at s, used for s >= 2. The largest level is the supremum of a set of natural numbers that is finite for D > 3, by finitely_many_violations."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ClosedStringFourPointPositivity23"
+  theorems:
+    - name: "amplitude_residues"
+      informal: "Let t be a complex number that is not an integer. For N >= 3, with constants kappa > 0 that do not depend on t, the limit as s tends to N of (s - N) A(s, t) is kappa Q_{N,1}(1 + 2t/N) for the ordered open superstring scalar factor and kappa Q_{N,1}(1 + 2t/N)^2 for the Type II scalar factor. For N >= 5 the limit as s tends to N - 4 of (N - 4 - s) A(s, t) is kappa Q_{N,2}(1 + 2t/N) for the ordered open bosonic four-tachyon amplitude and kappa Q_{N,2}(1 + 2t/N)^2 for the closed bosonic four-tachyon amplitude. The theorem asserts only that such constants exist, one for each N and each amplitude. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r, and A(s, t) is the four-point tree amplitude of the string named, as a product and quotient of Gamma functions."
+    - name: "partial_wave_expansion"
+      informal: "For natural numbers k, r, N and real D > 3, with d = N + 1 - 2r (natural-number subtraction): Q_{N,r}^k is the sum over 0 <= l <= kd of waveCoeff k r N D l times the Gegenbauer polynomial C_l of index (D-3)/2; no other coefficients give such an expansion; the coefficients of the spins that are not allowed vanish; and the level is positive in dimension D if and only if the coefficients of all allowed spins are nonnegative. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r, with empty product 1. For N = r = 0 the formula for Q would divide by zero. Lean’s convention gives Q_{0,0}(x) = x. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "one_spin_not_monotone"
+      informal: "For k = 1, r = 1, N = 5 and real D > 3 the coefficient of spin 0 equals (9D^2 - 250D + 1616)/(625(D^2 - 1)). It is positive for D < 10.23, negative for 10.24 < D < 17.54 and positive for D > 17.55. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "excluded_levels"
+      informal: "For k in {1, 2}, r >= 1 and N = 2r - 1 or N = 2r, level N is positive in every real dimension D > 3. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "critical_dimension"
+      informal: "For k in {1, 2}, r >= 1 and every N >= 2r + 1: some D > 3 is not positive for level N; level N is not positive in any D > D_N; it is positive in every D with 3 < D <= D_N; positivity in D' implies positivity in every D with 3 < D <= D'; and if level N is positive in some D > 3, then D_N is the largest such D. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "asymptotic_law"
+      informal: "For fixed r >= 1, as N tends to infinity, with L = log N + gamma: for k = 2, D_N = 8rL + 4 zeta(2) r/L + (4 zeta(3) r - 5 zeta(4) r^2)/L^2 + O(1/L^3); for k = 1, D_N = 2rL + 2 + 2(zeta(2) r + zeta(3) r^2)/L + (4 zeta(3) r + 5 zeta(4) r^2 + 2(3 zeta(5) - zeta(2) zeta(3)) r^3)/L^2 + O(1/L^3). Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "full_expansion"
+      informal: "There are two sequences of polynomials A_j and B_j in r, with coefficients in the ring generated over the rationals by zeta(2), zeta(3), and so on, such that for fixed integers r >= 1 and J >= 0, as N tends to infinity, with L = log N + gamma: D_N is 8rL plus the sum of A_j(r)/L^j over 1 <= j <= J for k = 2, and 2rL + 2 plus the sum of B_j(r)/L^j over 1 <= j <= J for k = 1, both up to O(1/L^(J+1)). Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "leading_law"
+      informal: "For fixed r >= 1, as N tends to infinity: D_N - 8r(log N + gamma) for k = 2 and D_N - 2r(log N + gamma) - 2 for k = 1 are bounded above and below in absolute value by positive constants times 1/log N; the quotient of the critical dimensions for k = 2 and k = 1 tends to 4; and the two critical dimensions are asymptotic to 8r log N and 2r log N. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "per_level_critical_dimension"
+      informal: "For r = 1, as N tends to infinity, with L = log N + gamma: D_N = 8L + O(1/log N) for k = 2 (Type II) and D_N = 2L + 2 + O(1/log N) for k = 1 (open superstring). For both k there are real coefficients c_j such that for every integer J >= 0, D_N is 8L (k = 2) or 2L (k = 1) plus the sum of c_j/L^j over 0 <= j <= J, up to O(1/L^(J+1)). For both k and every fixed real D > 3 only finitely many levels N >= 1 are not positive. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "finitely_many_violations"
+      informal: "For k in {1, 2} and r >= 1: for every real D > 3 only finitely many pairs (N, l) with N >= 2r + 1 and l an allowed spin have a negative coefficient, and only finitely many levels N >= 2r + 1 are not positive. The infimum of D_N over N >= 2r + 1 is attained at some level. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "counting_violating_levels"
+      informal: "For fixed integer r >= 1 and k in {1, 2}, let V(D) count the levels N >= 2r + 1 that are not positive in real dimension D > 3. The largest such level N_max(D) is defined only when V(D) > 0, which holds for all sufficiently large D. As D tends to infinity, V(D) and N_max(D) are both exp(D/(8r) - gamma - 4 zeta(2) r/D + O(1/D^2)) for k = 2, and both exp((D-2)/(2r) - gamma - 2r(zeta(2) + zeta(3) r)/D + O(1/D^2)) for k = 1. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "critical_spin"
+      informal: "For k = 2 and fixed r >= 1 there is a constant K such that for all large N, in dimension D = D_N, the coefficient of at least one allowed spin vanishes, and every allowed spin l whose coefficient vanishes there satisfies l = 2 sqrt(rN) L (1 + zeta(2)/L^2 + eps) with |eps| <= K/L^3, where L = log N + gamma. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "positive_up_to_five"
+      informal: "For every natural number k, every r >= 1 and every N >= 2r + 1, level N is positive in every real dimension D with 3 < D <= 5. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative."
+    - name: "largest_dimension"
+      informal: "For k in {1, 2}, r >= 1 and every N >= 2r + 1, let E_N be the supremum of the real D > 3 in which level N is positive. Level N is positive in dimension E_N, and E_N > 3, so E_N is the largest such D; E_N equals D_N; and E_N is at least 5. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative, and D_N is the infimum of the real D > 3 in which level N is not positive."
+    - name: "largest_dimension_superstrings"
+      informal: "For r = 1, as N tends to infinity, with L = log N + gamma: E_N = 8L + O(1/log N) for k = 2 (Type II) and E_N = 2L + 2 + O(1/log N) for k = 1 (open superstring). For both k there are real coefficients c_j such that for every integer J >= 0, E_N is 8L (k = 2) or 2L (k = 1) plus the sum of c_j/L^j over 0 <= j <= J, up to O(1/L^(J+1)). For both k and every fixed real D > 3 only finitely many levels N >= 1 are not positive. Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative. E_N is the supremum of the real D > 3 in which level N is positive."
+    - name: "largest_dimension_asymptotic_law"
+      informal: "For fixed r >= 1, as N tends to infinity, with L = log N + gamma: for k = 2, E_N = 8rL + 4 zeta(2) r/L + (4 zeta(3) r - 5 zeta(4) r^2)/L^2 + O(1/L^3); for k = 1, E_N = 2rL + 2 + 2(zeta(2) r + zeta(3) r^2)/L + (4 zeta(3) r + 5 zeta(4) r^2 + 2(3 zeta(5) - zeta(2) zeta(3)) r^3)/L^2 + O(1/L^3). Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative. E_N is the supremum of the real D > 3 in which level N is positive."
+    - name: "largest_dimension_full_expansion"
+      informal: "There are two sequences of polynomials A_j and B_j in r, with coefficients in the ring generated over the rationals by zeta(2), zeta(3), and so on, such that for fixed integers r >= 1 and J >= 0, as N tends to infinity, with L = log N + gamma: E_N is 8rL plus the sum of A_j(r)/L^j over 1 <= j <= J for k = 2, and 2rL + 2 plus the sum of B_j(r)/L^j over 1 <= j <= J for k = 1, both up to O(1/L^(J+1)). Here Q_{N,r} is the product of x - (N-2j)/N over r <= j <= N-r. The coefficient of spin l in dimension D > 3 is that of the Gegenbauer polynomial C_l of index (D-3)/2 in the expansion of Q_{N,r}^k, and the allowed spins are the l <= k(N+1-2r) of the same parity as k(N+1-2r). A level is positive in dimension D if all its coefficients are nonnegative. E_N is the supremum of the real D > 3 in which level N is positive."

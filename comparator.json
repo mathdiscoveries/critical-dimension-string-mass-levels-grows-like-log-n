@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ClosedStringFourPointPositivity23.amplitude_residues",
+    "ClosedStringFourPointPositivity23.partial_wave_expansion",
+    "ClosedStringFourPointPositivity23.one_spin_not_monotone",
+    "ClosedStringFourPointPositivity23.excluded_levels",
+    "ClosedStringFourPointPositivity23.critical_dimension",
+    "ClosedStringFourPointPositivity23.asymptotic_law",
+    "ClosedStringFourPointPositivity23.full_expansion",
+    "ClosedStringFourPointPositivity23.leading_law",
+    "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+    "ClosedStringFourPointPositivity23.finitely_many_violations",
+    "ClosedStringFourPointPositivity23.counting_violating_levels",
+    "ClosedStringFourPointPositivity23.critical_spin",
+    "ClosedStringFourPointPositivity23.positive_up_to_five",
+    "ClosedStringFourPointPositivity23.largest_dimension",
+    "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+    "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law",
+    "ClosedStringFourPointPositivity23.largest_dimension_full_expansion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

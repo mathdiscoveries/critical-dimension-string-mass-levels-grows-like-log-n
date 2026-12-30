@@ -1,0 +1,530 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.Allowed",
+      "type": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (k r N l : ℕ) => l ≤ k * (N + 1 - 2 * r) ∧ l % 2 = k * (N + 1 - 2 * r) % 2"
+    },
+    {
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.Dcrit",
+      "type": "ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (k r N : ℕ) => sInf {D : ℝ | 3 < D ∧ ¬ClosedStringFourPointPositivity23.LevelPos k r N D}"
+    },
+    {
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.Dsup",
+      "type": "ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (k r N : ℕ) => sSup {D : ℝ | 3 < D ∧ ClosedStringFourPointPositivity23.LevelPos k r N D}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.Lam",
+      "type": "ℕ → ℝ",
+      "value": "fun (N : ℕ) => Real.log ↑N + Real.eulerMascheroniConstant",
+      "value_typed": "fun (N : ℕ) => Real.log (↑N : ℝ) + Real.eulerMascheroniConstant"
+    },
+    {
+      "equations": [
+        {
+          "name": "ClosedStringFourPointPositivity23.LevelPos.eq_1",
+          "statement": "∀ (k r N : ℕ) (D : ℝ), ClosedStringFourPointPositivity23.LevelPos k r N D = ∃ (c : ℕ → ℝ), ClosedStringFourPointPositivity23.Q N r ^ k = ∑ l ∈ Finset.range (k * (N + 1 - 2 * r) + 1), (Polynomial.C : ℝ → Polynomial ℝ) (c l) * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l ∧ ∀ l ≤ k * (N + 1 - 2 * r), 0 ≤ c l"
+        }
+      ],
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.LevelPos",
+      "type": "ℕ → ℕ → ℕ → ℝ → Prop",
+      "value": "fun (k r N : ℕ) (D : ℝ) =>\n  ∃ (c : ℕ → ℝ),\n    ClosedStringFourPointPositivity23.Q N r ^ k =\n        ∑ l ∈ Finset.range (k * (N + 1 - 2 * r) + 1),\n          Polynomial.C (c l) * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l ∧\n      ∀ l ≤ k * (N + 1 - 2 * r), 0 ≤ c l",
+      "value_typed": "fun (k r N : ℕ) (D : ℝ) =>\n  ∃ (c : ℕ → ℝ),\n    ClosedStringFourPointPositivity23.Q N r ^ k =\n        ∑ l ∈ Finset.range (k * (N + 1 - 2 * r) + 1),\n          (Polynomial.C : ℝ → Polynomial ℝ) (c l) * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l ∧\n      ∀ l ≤ k * (N + 1 - 2 * r), 0 ≤ c l"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.Q",
+      "type": "ℕ → ℕ → Polynomial ℝ",
+      "value": "fun (N r : ℕ) => ∏ j ∈ Finset.Icc r (N - r), (Polynomial.X - Polynomial.C ((↑N - 2 * ↑j) / ↑N))",
+      "value_typed": "fun (N r : ℕ) =>\n  ∏ j ∈ Finset.Icc r (N - r), (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) (((↑N : ℝ) - 2 * (↑j : ℝ)) / (↑N : ℝ)))"
+    },
+    {
+      "equations": [
+        {
+          "name": "ClosedStringFourPointPositivity23.closedBosonic.eq_1",
+          "statement": "∀ (s t : ℂ), ClosedStringFourPointPositivity23.closedBosonic s t = Complex.Gamma (-1 - s) / Complex.Gamma (2 + s) * (Complex.Gamma (-1 - t) / Complex.Gamma (2 + t)) * (Complex.Gamma (-1 - (-4 - s - t)) / Complex.Gamma (2 + (-4 - s - t)))"
+        }
+      ],
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.closedBosonic",
+      "type": "ℂ → ℂ → ℂ",
+      "value": "fun (s t : ℂ) =>\n  Complex.Gamma (-1 - s) / Complex.Gamma (2 + s) * (Complex.Gamma (-1 - t) / Complex.Gamma (2 + t)) *\n    (Complex.Gamma (-1 - (-4 - s - t)) / Complex.Gamma (2 + (-4 - s - t)))"
+    },
+    {
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.closedTypeII",
+      "type": "ℂ → ℂ → ℂ",
+      "value": "fun (s t : ℂ) =>\n  Complex.Gamma (-s) / Complex.Gamma (1 + s) * (Complex.Gamma (-t) / Complex.Gamma (1 + t)) *\n    (Complex.Gamma (-(-s - t)) / Complex.Gamma (1 + (-s - t)))"
+    },
+    {
+      "equations": [
+        {
+          "name": "ClosedStringFourPointPositivity23.geg.eq_1",
+          "statement": "∀ (lam : ℝ), ClosedStringFourPointPositivity23.geg lam 0 = 1"
+        },
+        {
+          "name": "ClosedStringFourPointPositivity23.geg.eq_2",
+          "statement": "∀ (lam : ℝ), ClosedStringFourPointPositivity23.geg lam 1 = (Polynomial.C : ℝ → Polynomial ℝ) (2 * lam) * Polynomial.X"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ClosedStringFourPointPositivity23.geg.eq_3",
+          "statement": "∀ (lam : ℝ) (n : ℕ), ClosedStringFourPointPositivity23.geg lam n.succ.succ = (Polynomial.C : ℝ → Polynomial ℝ) (2 * ((↑n : ℝ) + 1 + lam) / ((↑n : ℝ) + 2)) * Polynomial.X * ClosedStringFourPointPositivity23.geg lam (n + 1) - (Polynomial.C : ℝ → Polynomial ℝ) (((↑n : ℝ) + 2 * lam) / ((↑n : ℝ) + 2)) * ClosedStringFourPointPositivity23.geg lam n"
+        }
+      ],
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.geg",
+      "type": "ℝ → ℕ → Polynomial ℝ",
+      "value": "fun (lam : ℝ) (x : ℕ) => Nat.brecOn x (ClosedStringFourPointPositivity23.geg._f lam)"
+    },
+    {
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.openBosonic",
+      "type": "ℂ → ℂ → ℂ",
+      "value": "fun (s t : ℂ) => Complex.Gamma (-1 - s) * Complex.Gamma (-1 - t) / Complex.Gamma (-2 - s - t)"
+    },
+    {
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.openSuperstring",
+      "type": "ℂ → ℂ → ℂ",
+      "value": "fun (s t : ℂ) => Complex.Gamma (-s) * Complex.Gamma (-t) / Complex.Gamma (1 - s - t)"
+    },
+    {
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.violatingLevels",
+      "type": "ℕ → ℕ → ℝ → Set ℕ",
+      "value": "fun (k r : ℕ) (D : ℝ) => {N : ℕ | 2 * r + 1 ≤ N ∧ ¬ClosedStringFourPointPositivity23.LevelPos k r N D}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ClosedStringFourPointPositivity23.waveCoeff.eq_1",
+          "statement": "∀ (k r N : ℕ) (D : ℝ) (l : ℕ), ClosedStringFourPointPositivity23.waveCoeff k r N D l = (Classical.epsilon fun (c : ℕ →₀ ℝ) => ClosedStringFourPointPositivity23.Q N r ^ k = c.sum fun (i : ℕ) (a : ℝ) => (Polynomial.C : ℝ → Polynomial ℝ) a * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) i : ℕ → ℝ) l"
+        }
+      ],
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.waveCoeff",
+      "type": "ℕ → ℕ → ℕ → ℝ → ℕ → ℝ",
+      "value": "fun (k r N : ℕ) (D : ℝ) (l : ℕ) =>\n  (Classical.epsilon fun (c : ℕ →₀ ℝ) =>\n      ClosedStringFourPointPositivity23.Q N r ^ k =\n        c.sum fun (i : ℕ) (a : ℝ) => Polynomial.C a * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) i)\n    l",
+      "value_typed": "fun (k r N : ℕ) (D : ℝ) (l : ℕ) =>\n  (Classical.epsilon fun (c : ℕ →₀ ℝ) =>\n        ClosedStringFourPointPositivity23.Q N r ^ k =\n          c.sum fun (i : ℕ) (a : ℝ) =>\n            (Polynomial.C : ℝ → Polynomial ℝ) a * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) i :\n      ℕ → ℝ)\n    l"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "ClosedStringFourPointPositivity23.zetaVal",
+      "type": "ℕ → ℝ",
+      "value": "fun (s : ℕ) => (riemannZeta ↑s).re",
+      "value_typed": "fun (s : ℕ) => (riemannZeta (↑s : ℂ)).re"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Allowed",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Allowed",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Dcrit",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Dsup",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Lam",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.LevelPos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.LevelPos",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Q",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.Q",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.amplitude_residues",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.asymptotic_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.closedBosonic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.closedTypeII",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.counting_violating_levels",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.counting_violating_levels",
+      "details": [
+        "Set.ncard",
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.critical_spin",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.critical_spin",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.excluded_levels",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.full_expansion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_full_expansion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.leading_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.leading_law",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.one_spin_not_monotone",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.openBosonic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.openSuperstring",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.partial_wave_expansion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.partial_wave_expansion",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.waveCoeff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClosedStringFourPointPositivity23.waveCoeff",
+      "details": [
+        "Classical.epsilon"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℂ",
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.amplitude_residues",
+      "statement": "(∀ (N : ℕ), 3 ≤ N → ∃ (κ : ℝ), 0 < κ ∧ ∀ (t : ℂ), (∀ (m : ℤ), t ≠ ↑m) → Filter.Tendsto (fun (s : ℂ) => (s - ↑N) * ClosedStringFourPointPositivity23.openSuperstring s t) (nhdsWithin ↑N {↑N}ᶜ) (nhds (↑κ * (Polynomial.aeval (1 + 2 * t / ↑N)) (ClosedStringFourPointPositivity23.Q N 1)))) ∧ (∀ (N : ℕ), 5 ≤ N → ∃ (κ : ℝ), 0 < κ ∧ ∀ (t : ℂ), (∀ (m : ℤ), t ≠ ↑m) → Filter.Tendsto (fun (s : ℂ) => (↑N - 4 - s) * ClosedStringFourPointPositivity23.openBosonic s t) (nhdsWithin (↑N - 4) {↑N - 4}ᶜ) (nhds (↑κ * (Polynomial.aeval (1 + 2 * t / ↑N)) (ClosedStringFourPointPositivity23.Q N 2)))) ∧ (∀ (N : ℕ), 3 ≤ N → ∃ (κ : ℝ), 0 < κ ∧ ∀ (t : ℂ), (∀ (m : ℤ), t ≠ ↑m) → Filter.Tendsto (fun (s : ℂ) => (s - ↑N) * ClosedStringFourPointPositivity23.closedTypeII s t) (nhdsWithin ↑N {↑N}ᶜ) (nhds (↑κ * (Polynomial.aeval (1 + 2 * t / ↑N)) (ClosedStringFourPointPositivity23.Q N 1 ^ 2)))) ∧ ∀ (N : ℕ), 5 ≤ N → ∃ (κ : ℝ), 0 < κ ∧ ∀ (t : ℂ), (∀ (m : ℤ), t ≠ ↑m) → Filter.Tendsto (fun (s : ℂ) => (↑N - 4 - s) * ClosedStringFourPointPositivity23.closedBosonic s t) (nhdsWithin (↑N - 4) {↑N - 4}ᶜ) (nhds (↑κ * (Polynomial.aeval (1 + 2 * t / ↑N)) (ClosedStringFourPointPositivity23.Q N 2 ^ 2)))",
+      "statement_sha256": "1919125cfe0d6dfae2d0ffb2bc94e70c98296282e9279c6eaf7eab79b31435f0",
+      "statement_typed": "(∀ (N : ℕ), 3 ≤ N → ∃ (κ : ℝ), 0 < κ ∧ ∀ (t : ℂ), (∀ (m : ℤ), t ≠ (↑m : ℂ)) → Filter.Tendsto (fun (s : ℂ) => (s - (↑N : ℂ)) * ClosedStringFourPointPositivity23.openSuperstring s t) (nhdsWithin (↑N : ℂ) {(↑N : ℂ)}ᶜ) (nhds ((↑κ : ℂ) * (Polynomial.aeval (1 + 2 * t / (↑N : ℂ)) : Polynomial ℝ → ℂ) (ClosedStringFourPointPositivity23.Q N 1)))) ∧ (∀ (N : ℕ), 5 ≤ N → ∃ (κ : ℝ), 0 < κ ∧ ∀ (t : ℂ), (∀ (m : ℤ), t ≠ (↑m : ℂ)) → Filter.Tendsto (fun (s : ℂ) => ((↑N : ℂ) - 4 - s) * ClosedStringFourPointPositivity23.openBosonic s t) (nhdsWithin ((↑N : ℂ) - 4) {(↑N : ℂ) - 4}ᶜ) (nhds ((↑κ : ℂ) * (Polynomial.aeval (1 + 2 * t / (↑N : ℂ)) : Polynomial ℝ → ℂ) (ClosedStringFourPointPositivity23.Q N 2)))) ∧ (∀ (N : ℕ), 3 ≤ N → ∃ (κ : ℝ), 0 < κ ∧ ∀ (t : ℂ), (∀ (m : ℤ), t ≠ (↑m : ℂ)) → Filter.Tendsto (fun (s : ℂ) => (s - (↑N : ℂ)) * ClosedStringFourPointPositivity23.closedTypeII s t) (nhdsWithin (↑N : ℂ) {(↑N : ℂ)}ᶜ) (nhds ((↑κ : ℂ) * (Polynomial.aeval (1 + 2 * t / (↑N : ℂ)) : Polynomial ℝ → ℂ) (ClosedStringFourPointPositivity23.Q N 1 ^ 2)))) ∧ ∀ (N : ℕ), 5 ≤ N → ∃ (κ : ℝ), 0 < κ ∧ ∀ (t : ℂ), (∀ (m : ℤ), t ≠ (↑m : ℂ)) → Filter.Tendsto (fun (s : ℂ) => ((↑N : ℂ) - 4 - s) * ClosedStringFourPointPositivity23.closedBosonic s t) (nhdsWithin ((↑N : ℂ) - 4) {(↑N : ℂ) - 4}ᶜ) (nhds ((↑κ : ℂ) * (Polynomial.aeval (1 + 2 * t / (↑N : ℂ)) : Polynomial ℝ → ℂ) (ClosedStringFourPointPositivity23.Q N 2 ^ 2)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.asymptotic_law",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N - (8 * ↑r * ClosedStringFourPointPositivity23.Lam N + 4 * ClosedStringFourPointPositivity23.zetaVal 2 * ↑r / ClosedStringFourPointPositivity23.Lam N + (4 * ClosedStringFourPointPositivity23.zetaVal 3 * ↑r - 5 * ClosedStringFourPointPositivity23.zetaVal 4 * ↑r ^ 2) / ClosedStringFourPointPositivity23.Lam N ^ 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ 3) ∧ (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 r N - (2 * ↑r * ClosedStringFourPointPositivity23.Lam N + 2 + 2 * (ClosedStringFourPointPositivity23.zetaVal 2 * ↑r + ClosedStringFourPointPositivity23.zetaVal 3 * ↑r ^ 2) / ClosedStringFourPointPositivity23.Lam N + (4 * ClosedStringFourPointPositivity23.zetaVal 3 * ↑r + 5 * ClosedStringFourPointPositivity23.zetaVal 4 * ↑r ^ 2 + 2 * (3 * ClosedStringFourPointPositivity23.zetaVal 5 - ClosedStringFourPointPositivity23.zetaVal 2 * ClosedStringFourPointPositivity23.zetaVal 3) * ↑r ^ 3) / ClosedStringFourPointPositivity23.Lam N ^ 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ 3",
+      "statement_sha256": "47af93bd536c051091a1e18a3df054396b0ef4247c3ea9818b65964f18d92559",
+      "statement_typed": "∀ (r : ℕ), 1 ≤ r → ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N - (8 * (↑r : ℝ) * ClosedStringFourPointPositivity23.Lam N + 4 * ClosedStringFourPointPositivity23.zetaVal 2 * (↑r : ℝ) / ClosedStringFourPointPositivity23.Lam N + (4 * ClosedStringFourPointPositivity23.zetaVal 3 * (↑r : ℝ) - 5 * ClosedStringFourPointPositivity23.zetaVal 4 * (↑r : ℝ) ^ 2) / ClosedStringFourPointPositivity23.Lam N ^ 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ 3) ∧ (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 r N - (2 * (↑r : ℝ) * ClosedStringFourPointPositivity23.Lam N + 2 + 2 * (ClosedStringFourPointPositivity23.zetaVal 2 * (↑r : ℝ) + ClosedStringFourPointPositivity23.zetaVal 3 * (↑r : ℝ) ^ 2) / ClosedStringFourPointPositivity23.Lam N + (4 * ClosedStringFourPointPositivity23.zetaVal 3 * (↑r : ℝ) + 5 * ClosedStringFourPointPositivity23.zetaVal 4 * (↑r : ℝ) ^ 2 + 2 * (3 * ClosedStringFourPointPositivity23.zetaVal 5 - ClosedStringFourPointPositivity23.zetaVal 2 * ClosedStringFourPointPositivity23.zetaVal 3) * (↑r : ℝ) ^ 3) / ClosedStringFourPointPositivity23.Lam N ^ 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ 3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.counting_violating_levels",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∃ (E : Fin 4 → ℝ → ℝ), (∀ (i : Fin 4), E i =O[Filter.atTop] fun (D : ℝ) => 1 / D ^ 2) ∧ ∀ᶠ (D : ℝ) in Filter.atTop, ↑(ClosedStringFourPointPositivity23.violatingLevels 2 r D).ncard = Real.exp (D / (8 * ↑r) - Real.eulerMascheroniConstant - 4 * ClosedStringFourPointPositivity23.zetaVal 2 * ↑r / D + E 0 D) ∧ ↑(sSup (ClosedStringFourPointPositivity23.violatingLevels 2 r D)) = Real.exp (D / (8 * ↑r) - Real.eulerMascheroniConstant - 4 * ClosedStringFourPointPositivity23.zetaVal 2 * ↑r / D + E 1 D) ∧ ↑(ClosedStringFourPointPositivity23.violatingLevels 1 r D).ncard = Real.exp ((D - 2) / (2 * ↑r) - Real.eulerMascheroniConstant - 2 * ↑r * (ClosedStringFourPointPositivity23.zetaVal 2 + ClosedStringFourPointPositivity23.zetaVal 3 * ↑r) / D + E 2 D) ∧ ↑(sSup (ClosedStringFourPointPositivity23.violatingLevels 1 r D)) = Real.exp ((D - 2) / (2 * ↑r) - Real.eulerMascheroniConstant - 2 * ↑r * (ClosedStringFourPointPositivity23.zetaVal 2 + ClosedStringFourPointPositivity23.zetaVal 3 * ↑r) / D + E 3 D)",
+      "statement_sha256": "812808782813d82cd56321a246d32408c6c92a807d5d0a06da5ee45c4473c109",
+      "statement_typed": "∀ (r : ℕ), 1 ≤ r → ∃ (E : Fin 4 → ℝ → ℝ), (∀ (i : Fin 4), E i =O[Filter.atTop] fun (D : ℝ) => 1 / D ^ 2) ∧ ∀ᶠ (D : ℝ) in Filter.atTop, (↑(ClosedStringFourPointPositivity23.violatingLevels 2 r D).ncard : ℝ) = Real.exp (D / (8 * (↑r : ℝ)) - Real.eulerMascheroniConstant - 4 * ClosedStringFourPointPositivity23.zetaVal 2 * (↑r : ℝ) / D + E 0 D) ∧ (↑(sSup (ClosedStringFourPointPositivity23.violatingLevels 2 r D)) : ℝ) = Real.exp (D / (8 * (↑r : ℝ)) - Real.eulerMascheroniConstant - 4 * ClosedStringFourPointPositivity23.zetaVal 2 * (↑r : ℝ) / D + E 1 D) ∧ (↑(ClosedStringFourPointPositivity23.violatingLevels 1 r D).ncard : ℝ) = Real.exp ((D - 2) / (2 * (↑r : ℝ)) - Real.eulerMascheroniConstant - 2 * (↑r : ℝ) * (ClosedStringFourPointPositivity23.zetaVal 2 + ClosedStringFourPointPositivity23.zetaVal 3 * (↑r : ℝ)) / D + E 2 D) ∧ (↑(sSup (ClosedStringFourPointPositivity23.violatingLevels 1 r D)) : ℝ) = Real.exp ((D - 2) / (2 * (↑r : ℝ)) - Real.eulerMascheroniConstant - 2 * (↑r : ℝ) * (ClosedStringFourPointPositivity23.zetaVal 2 + ClosedStringFourPointPositivity23.zetaVal 3 * (↑r : ℝ)) / D + E 3 D)"
+    },
+    {
+      "name": "ClosedStringFourPointPositivity23.critical_dimension",
+      "statement": "∀ (k r N : ℕ), k = 1 ∨ k = 2 → 1 ≤ r → 2 * r + 1 ≤ N → (∃ (D : ℝ), 3 < D ∧ ¬ClosedStringFourPointPositivity23.LevelPos k r N D) ∧ (∀ (D : ℝ), ClosedStringFourPointPositivity23.Dcrit k r N < D → ¬ClosedStringFourPointPositivity23.LevelPos k r N D) ∧ (∀ (D : ℝ), 3 < D → D ≤ ClosedStringFourPointPositivity23.Dcrit k r N → ClosedStringFourPointPositivity23.LevelPos k r N D) ∧ (∀ (D D' : ℝ), 3 < D → D ≤ D' → ClosedStringFourPointPositivity23.LevelPos k r N D' → ClosedStringFourPointPositivity23.LevelPos k r N D) ∧ ((∃ (D : ℝ), 3 < D ∧ ClosedStringFourPointPositivity23.LevelPos k r N D) → IsGreatest {D : ℝ | 3 < D ∧ ClosedStringFourPointPositivity23.LevelPos k r N D} (ClosedStringFourPointPositivity23.Dcrit k r N))",
+      "statement_sha256": "c0e4db7e37c4c183ec892bb99843d2ba312b88325f3bc4d61d66075181590ba5"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.critical_spin",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∃ (K : ℝ), ∀ᶠ (N : ℕ) in Filter.atTop, (∃ (l : ℕ), ClosedStringFourPointPositivity23.Allowed 2 r N l ∧ ClosedStringFourPointPositivity23.waveCoeff 2 r N (ClosedStringFourPointPositivity23.Dcrit 2 r N) l = 0) ∧ ∀ (l : ℕ), ClosedStringFourPointPositivity23.Allowed 2 r N l → ClosedStringFourPointPositivity23.waveCoeff 2 r N (ClosedStringFourPointPositivity23.Dcrit 2 r N) l = 0 → ∃ (ε : ℝ), |ε| ≤ K / ClosedStringFourPointPositivity23.Lam N ^ 3 ∧ ↑l = 2 * √(↑r * ↑N) * ClosedStringFourPointPositivity23.Lam N * (1 + ClosedStringFourPointPositivity23.zetaVal 2 / ClosedStringFourPointPositivity23.Lam N ^ 2 + ε)",
+      "statement_sha256": "b54a86fa5c697e6b42c6c3e4fc4b85b65871d8dbbe725173145d889c6f743d52",
+      "statement_typed": "∀ (r : ℕ), 1 ≤ r → ∃ (K : ℝ), ∀ᶠ (N : ℕ) in Filter.atTop, (∃ (l : ℕ), ClosedStringFourPointPositivity23.Allowed 2 r N l ∧ ClosedStringFourPointPositivity23.waveCoeff 2 r N (ClosedStringFourPointPositivity23.Dcrit 2 r N) l = 0) ∧ ∀ (l : ℕ), ClosedStringFourPointPositivity23.Allowed 2 r N l → ClosedStringFourPointPositivity23.waveCoeff 2 r N (ClosedStringFourPointPositivity23.Dcrit 2 r N) l = 0 → ∃ (ε : ℝ), |ε| ≤ K / ClosedStringFourPointPositivity23.Lam N ^ 3 ∧ (↑l : ℝ) = 2 * √((↑r : ℝ) * (↑N : ℝ)) * ClosedStringFourPointPositivity23.Lam N * (1 + ClosedStringFourPointPositivity23.zetaVal 2 / ClosedStringFourPointPositivity23.Lam N ^ 2 + ε)"
+    },
+    {
+      "name": "ClosedStringFourPointPositivity23.excluded_levels",
+      "statement": "∀ (k r N : ℕ), k = 1 ∨ k = 2 → 1 ≤ r → N = 2 * r - 1 ∨ N = 2 * r → ∀ (D : ℝ), 3 < D → ClosedStringFourPointPositivity23.LevelPos k r N D",
+      "statement_sha256": "178a00982a63b08e1b04d6bbe71e67e2644311bae4d72ff73cf30b394917efa4"
+    },
+    {
+      "name": "ClosedStringFourPointPositivity23.finitely_many_violations",
+      "statement": "∀ (k r : ℕ), k = 1 ∨ k = 2 → 1 ≤ r → (∀ (D : ℝ), 3 < D → {p : ℕ × ℕ | 2 * r + 1 ≤ p.1 ∧ ClosedStringFourPointPositivity23.Allowed k r p.1 p.2 ∧ ClosedStringFourPointPositivity23.waveCoeff k r p.1 D p.2 < 0}.Finite ∧ (ClosedStringFourPointPositivity23.violatingLevels k r D).Finite) ∧ ∃ (N₀ : ℕ), 2 * r + 1 ≤ N₀ ∧ ∀ (N : ℕ), 2 * r + 1 ≤ N → ClosedStringFourPointPositivity23.Dcrit k r N₀ ≤ ClosedStringFourPointPositivity23.Dcrit k r N",
+      "statement_sha256": "bb8bd194a2fa58d48fe4ce188cf13e86d828a38859f120ad688517f51cec6ce6"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.full_expansion",
+      "statement": "∃ (A : ℕ → Polynomial ℝ) (B : ℕ → Polynomial ℝ), (∀ (j i : ℕ), (A j).coeff i ∈ Algebra.adjoin ℚ {z : ℝ | ∃ (s : ℕ), 2 ≤ s ∧ z = ClosedStringFourPointPositivity23.zetaVal s}) ∧ (∀ (j i : ℕ), (B j).coeff i ∈ Algebra.adjoin ℚ {z : ℝ | ∃ (s : ℕ), 2 ≤ s ∧ z = ClosedStringFourPointPositivity23.zetaVal s}) ∧ ∀ (r : ℕ), 1 ≤ r → ∀ (J : ℕ), ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N - (8 * ↑r * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.Icc 1 J, Polynomial.eval (↑r) (A j) / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 r N - (2 * ↑r * ClosedStringFourPointPositivity23.Lam N + 2 + ∑ j ∈ Finset.Icc 1 J, Polynomial.eval (↑r) (B j) / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)",
+      "statement_sha256": "4add68e1345f171eec1d48cd59f72f9dfd1e23a860c18216ac0f9e11c30898a3",
+      "statement_typed": "∃ (A : ℕ → Polynomial ℝ) (B : ℕ → Polynomial ℝ), (∀ (j i : ℕ), ((A j).coeff : ℕ → ℝ) i ∈ Algebra.adjoin ℚ {z : ℝ | ∃ (s : ℕ), 2 ≤ s ∧ z = ClosedStringFourPointPositivity23.zetaVal s}) ∧ (∀ (j i : ℕ), ((B j).coeff : ℕ → ℝ) i ∈ Algebra.adjoin ℚ {z : ℝ | ∃ (s : ℕ), 2 ≤ s ∧ z = ClosedStringFourPointPositivity23.zetaVal s}) ∧ ∀ (r : ℕ), 1 ≤ r → ∀ (J : ℕ), ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N - (8 * (↑r : ℝ) * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.Icc 1 J, Polynomial.eval (↑r : ℝ) (A j) / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 r N - (2 * (↑r : ℝ) * ClosedStringFourPointPositivity23.Lam N + 2 + ∑ j ∈ Finset.Icc 1 J, Polynomial.eval (↑r : ℝ) (B j) / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)"
+    },
+    {
+      "name": "ClosedStringFourPointPositivity23.largest_dimension",
+      "statement": "∀ (k r N : ℕ), k = 1 ∨ k = 2 → 1 ≤ r → 2 * r + 1 ≤ N → IsGreatest {D : ℝ | 3 < D ∧ ClosedStringFourPointPositivity23.LevelPos k r N D} (ClosedStringFourPointPositivity23.Dsup k r N) ∧ ClosedStringFourPointPositivity23.Dsup k r N = ClosedStringFourPointPositivity23.Dcrit k r N ∧ 5 ≤ ClosedStringFourPointPositivity23.Dsup k r N",
+      "statement_sha256": "551eee8880e94a128479daf9a448f15e6f623a29587efbd75bd35691fad0be0f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 2 r N - (8 * ↑r * ClosedStringFourPointPositivity23.Lam N + 4 * ClosedStringFourPointPositivity23.zetaVal 2 * ↑r / ClosedStringFourPointPositivity23.Lam N + (4 * ClosedStringFourPointPositivity23.zetaVal 3 * ↑r - 5 * ClosedStringFourPointPositivity23.zetaVal 4 * ↑r ^ 2) / ClosedStringFourPointPositivity23.Lam N ^ 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ 3) ∧ (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 1 r N - (2 * ↑r * ClosedStringFourPointPositivity23.Lam N + 2 + 2 * (ClosedStringFourPointPositivity23.zetaVal 2 * ↑r + ClosedStringFourPointPositivity23.zetaVal 3 * ↑r ^ 2) / ClosedStringFourPointPositivity23.Lam N + (4 * ClosedStringFourPointPositivity23.zetaVal 3 * ↑r + 5 * ClosedStringFourPointPositivity23.zetaVal 4 * ↑r ^ 2 + 2 * (3 * ClosedStringFourPointPositivity23.zetaVal 5 - ClosedStringFourPointPositivity23.zetaVal 2 * ClosedStringFourPointPositivity23.zetaVal 3) * ↑r ^ 3) / ClosedStringFourPointPositivity23.Lam N ^ 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ 3",
+      "statement_sha256": "839895a9e87d83a37e4fe1b0522137d98a3eb95c3559fa9919d75c13bc9bc974",
+      "statement_typed": "∀ (r : ℕ), 1 ≤ r → ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 2 r N - (8 * (↑r : ℝ) * ClosedStringFourPointPositivity23.Lam N + 4 * ClosedStringFourPointPositivity23.zetaVal 2 * (↑r : ℝ) / ClosedStringFourPointPositivity23.Lam N + (4 * ClosedStringFourPointPositivity23.zetaVal 3 * (↑r : ℝ) - 5 * ClosedStringFourPointPositivity23.zetaVal 4 * (↑r : ℝ) ^ 2) / ClosedStringFourPointPositivity23.Lam N ^ 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ 3) ∧ (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 1 r N - (2 * (↑r : ℝ) * ClosedStringFourPointPositivity23.Lam N + 2 + 2 * (ClosedStringFourPointPositivity23.zetaVal 2 * (↑r : ℝ) + ClosedStringFourPointPositivity23.zetaVal 3 * (↑r : ℝ) ^ 2) / ClosedStringFourPointPositivity23.Lam N + (4 * ClosedStringFourPointPositivity23.zetaVal 3 * (↑r : ℝ) + 5 * ClosedStringFourPointPositivity23.zetaVal 4 * (↑r : ℝ) ^ 2 + 2 * (3 * ClosedStringFourPointPositivity23.zetaVal 5 - ClosedStringFourPointPositivity23.zetaVal 2 * ClosedStringFourPointPositivity23.zetaVal 3) * (↑r : ℝ) ^ 3) / ClosedStringFourPointPositivity23.Lam N ^ 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ 3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.largest_dimension_full_expansion",
+      "statement": "∃ (A : ℕ → Polynomial ℝ) (B : ℕ → Polynomial ℝ), (∀ (j i : ℕ), (A j).coeff i ∈ Algebra.adjoin ℚ {z : ℝ | ∃ (s : ℕ), 2 ≤ s ∧ z = ClosedStringFourPointPositivity23.zetaVal s}) ∧ (∀ (j i : ℕ), (B j).coeff i ∈ Algebra.adjoin ℚ {z : ℝ | ∃ (s : ℕ), 2 ≤ s ∧ z = ClosedStringFourPointPositivity23.zetaVal s}) ∧ ∀ (r : ℕ), 1 ≤ r → ∀ (J : ℕ), ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 2 r N - (8 * ↑r * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.Icc 1 J, Polynomial.eval (↑r) (A j) / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 1 r N - (2 * ↑r * ClosedStringFourPointPositivity23.Lam N + 2 + ∑ j ∈ Finset.Icc 1 J, Polynomial.eval (↑r) (B j) / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)",
+      "statement_sha256": "f10f38e8958528c4b0bf4045f2b093fd9b818712b01e11a2d8e0c572972635f0",
+      "statement_typed": "∃ (A : ℕ → Polynomial ℝ) (B : ℕ → Polynomial ℝ), (∀ (j i : ℕ), ((A j).coeff : ℕ → ℝ) i ∈ Algebra.adjoin ℚ {z : ℝ | ∃ (s : ℕ), 2 ≤ s ∧ z = ClosedStringFourPointPositivity23.zetaVal s}) ∧ (∀ (j i : ℕ), ((B j).coeff : ℕ → ℝ) i ∈ Algebra.adjoin ℚ {z : ℝ | ∃ (s : ℕ), 2 ≤ s ∧ z = ClosedStringFourPointPositivity23.zetaVal s}) ∧ ∀ (r : ℕ), 1 ≤ r → ∀ (J : ℕ), ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 2 r N - (8 * (↑r : ℝ) * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.Icc 1 J, Polynomial.eval (↑r : ℝ) (A j) / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 1 r N - (2 * (↑r : ℝ) * ClosedStringFourPointPositivity23.Lam N + 2 + ∑ j ∈ Finset.Icc 1 J, Polynomial.eval (↑r : ℝ) (B j) / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+      "statement": "((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 2 1 N - 8 * ClosedStringFourPointPositivity23.Lam N) =O[Filter.atTop] fun (N : ℕ) => 1 / Real.log ↑N) ∧ ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / Real.log ↑N) ∧ (∃ (a : ℕ → ℝ), ∀ (J : ℕ), (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 2 1 N - (8 * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.range (J + 1), a j / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ (∃ (b : ℕ → ℝ), ∀ (J : ℕ), (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.range (J + 1), b j / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ ∀ (k : ℕ), k = 1 ∨ k = 2 → ∀ (D : ℝ), 3 < D → {N : ℕ | 1 ≤ N ∧ ¬ClosedStringFourPointPositivity23.LevelPos k 1 N D}.Finite",
+      "statement_sha256": "08ac448aa5d0b68c3b786aafcc7ab55a93e4860ee8c047768fe72de16690519f",
+      "statement_typed": "((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 2 1 N - 8 * ClosedStringFourPointPositivity23.Lam N) =O[Filter.atTop] fun (N : ℕ) => 1 / Real.log (↑N : ℝ)) ∧ ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / Real.log (↑N : ℝ)) ∧ (∃ (a : ℕ → ℝ), ∀ (J : ℕ), (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 2 1 N - (8 * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.range (J + 1), a j / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ (∃ (b : ℕ → ℝ), ∀ (J : ℕ), (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dsup 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.range (J + 1), b j / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ ∀ (k : ℕ), k = 1 ∨ k = 2 → ∀ (D : ℝ), 3 < D → {N : ℕ | 1 ≤ N ∧ ¬ClosedStringFourPointPositivity23.LevelPos k 1 N D}.Finite"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.leading_law",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N - 8 * ↑r * (Real.log ↑N + Real.eulerMascheroniConstant)) =Θ[Filter.atTop] fun (N : ℕ) => 1 / Real.log ↑N) ∧ ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 r N - (2 * ↑r * (Real.log ↑N + Real.eulerMascheroniConstant) + 2)) =Θ[Filter.atTop] fun (N : ℕ) => 1 / Real.log ↑N) ∧ Filter.Tendsto (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N / ClosedStringFourPointPositivity23.Dcrit 1 r N) Filter.atTop (nhds 4) ∧ (Asymptotics.IsEquivalent Filter.atTop (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N) fun (N : ℕ) => 8 * ↑r * Real.log ↑N) ∧ Asymptotics.IsEquivalent Filter.atTop (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 r N) fun (N : ℕ) => 2 * ↑r * Real.log ↑N",
+      "statement_sha256": "2ac5bbc68c925eec8f2b74103d4d39ade7da65045e82ac3ca123a4d59cb1519c",
+      "statement_typed": "∀ (r : ℕ), 1 ≤ r → ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N - 8 * (↑r : ℝ) * (Real.log (↑N : ℝ) + Real.eulerMascheroniConstant)) =Θ[Filter.atTop] fun (N : ℕ) => 1 / Real.log (↑N : ℝ)) ∧ ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 r N - (2 * (↑r : ℝ) * (Real.log (↑N : ℝ) + Real.eulerMascheroniConstant) + 2)) =Θ[Filter.atTop] fun (N : ℕ) => 1 / Real.log (↑N : ℝ)) ∧ Filter.Tendsto (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N / ClosedStringFourPointPositivity23.Dcrit 1 r N) Filter.atTop (nhds 4) ∧ (Asymptotics.IsEquivalent Filter.atTop (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 r N) fun (N : ℕ) => 8 * (↑r : ℝ) * Real.log (↑N : ℝ)) ∧ Asymptotics.IsEquivalent Filter.atTop (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 r N) fun (N : ℕ) => 2 * (↑r : ℝ) * Real.log (↑N : ℝ)"
+    },
+    {
+      "name": "ClosedStringFourPointPositivity23.one_spin_not_monotone",
+      "statement": "∀ (D : ℝ), 3 < D → ClosedStringFourPointPositivity23.waveCoeff 1 1 5 D 0 = (9 * D ^ 2 - 250 * D + 1616) / (625 * (D ^ 2 - 1)) ∧ (D < 10.23 → 0 < ClosedStringFourPointPositivity23.waveCoeff 1 1 5 D 0) ∧ (10.24 < D → D < 17.54 → ClosedStringFourPointPositivity23.waveCoeff 1 1 5 D 0 < 0) ∧ (17.55 < D → 0 < ClosedStringFourPointPositivity23.waveCoeff 1 1 5 D 0)",
+      "statement_sha256": "0bbc73c414eb877673ab52894be4413c48bf2bd0132b6b580e9f4c56e4ca06fd"
+    },
+    {
+      "name": "ClosedStringFourPointPositivity23.partial_wave_expansion",
+      "statement": "∀ (k r N : ℕ) (D : ℝ), 3 < D → ClosedStringFourPointPositivity23.Q N r ^ k = ∑ l ∈ Finset.range (k * (N + 1 - 2 * r) + 1), Polynomial.C (ClosedStringFourPointPositivity23.waveCoeff k r N D l) * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l ∧ (∀ (c : ℕ → ℝ), ClosedStringFourPointPositivity23.Q N r ^ k = ∑ l ∈ Finset.range (k * (N + 1 - 2 * r) + 1), Polynomial.C (c l) * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l → ∀ l ≤ k * (N + 1 - 2 * r), c l = ClosedStringFourPointPositivity23.waveCoeff k r N D l) ∧ (∀ (l : ℕ), ¬ClosedStringFourPointPositivity23.Allowed k r N l → ClosedStringFourPointPositivity23.waveCoeff k r N D l = 0) ∧ (ClosedStringFourPointPositivity23.LevelPos k r N D ↔ ∀ (l : ℕ), ClosedStringFourPointPositivity23.Allowed k r N l → 0 ≤ ClosedStringFourPointPositivity23.waveCoeff k r N D l)",
+      "statement_sha256": "cf5196c56d3aa267aeb57c8b067116d260e0605df1c43da320d3dd088180d302",
+      "statement_typed": "∀ (k r N : ℕ) (D : ℝ), 3 < D → ClosedStringFourPointPositivity23.Q N r ^ k = ∑ l ∈ Finset.range (k * (N + 1 - 2 * r) + 1), (Polynomial.C : ℝ → Polynomial ℝ) (ClosedStringFourPointPositivity23.waveCoeff k r N D l) * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l ∧ (∀ (c : ℕ → ℝ), ClosedStringFourPointPositivity23.Q N r ^ k = ∑ l ∈ Finset.range (k * (N + 1 - 2 * r) + 1), (Polynomial.C : ℝ → Polynomial ℝ) (c l) * ClosedStringFourPointPositivity23.geg ((D - 3) / 2) l → ∀ l ≤ k * (N + 1 - 2 * r), c l = ClosedStringFourPointPositivity23.waveCoeff k r N D l) ∧ (∀ (l : ℕ), ¬ClosedStringFourPointPositivity23.Allowed k r N l → ClosedStringFourPointPositivity23.waveCoeff k r N D l = 0) ∧ (ClosedStringFourPointPositivity23.LevelPos k r N D ↔ ∀ (l : ℕ), ClosedStringFourPointPositivity23.Allowed k r N l → 0 ≤ ClosedStringFourPointPositivity23.waveCoeff k r N D l)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+      "statement": "((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 1 N - 8 * ClosedStringFourPointPositivity23.Lam N) =O[Filter.atTop] fun (N : ℕ) => 1 / Real.log ↑N) ∧ ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / Real.log ↑N) ∧ (∃ (a : ℕ → ℝ), ∀ (J : ℕ), (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 1 N - (8 * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.range (J + 1), a j / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ (∃ (b : ℕ → ℝ), ∀ (J : ℕ), (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.range (J + 1), b j / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ ∀ (k : ℕ), k = 1 ∨ k = 2 → ∀ (D : ℝ), 3 < D → {N : ℕ | 1 ≤ N ∧ ¬ClosedStringFourPointPositivity23.LevelPos k 1 N D}.Finite",
+      "statement_sha256": "5af5f22852319238dd001775cd335b4cf033e1db9dc47d94b40203fd5efc0d7b",
+      "statement_typed": "((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 1 N - 8 * ClosedStringFourPointPositivity23.Lam N) =O[Filter.atTop] fun (N : ℕ) => 1 / Real.log (↑N : ℝ)) ∧ ((fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + 2)) =O[Filter.atTop] fun (N : ℕ) => 1 / Real.log (↑N : ℝ)) ∧ (∃ (a : ℕ → ℝ), ∀ (J : ℕ), (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 2 1 N - (8 * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.range (J + 1), a j / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ (∃ (b : ℕ → ℝ), ∀ (J : ℕ), (fun (N : ℕ) => ClosedStringFourPointPositivity23.Dcrit 1 1 N - (2 * ClosedStringFourPointPositivity23.Lam N + ∑ j ∈ Finset.range (J + 1), b j / ClosedStringFourPointPositivity23.Lam N ^ j)) =O[Filter.atTop] fun (N : ℕ) => 1 / ClosedStringFourPointPositivity23.Lam N ^ (J + 1)) ∧ ∀ (k : ℕ), k = 1 ∨ k = 2 → ∀ (D : ℝ), 3 < D → {N : ℕ | 1 ≤ N ∧ ¬ClosedStringFourPointPositivity23.LevelPos k 1 N D}.Finite"
+    },
+    {
+      "name": "ClosedStringFourPointPositivity23.positive_up_to_five",
+      "statement": "∀ (k r N : ℕ), 1 ≤ r → 2 * r + 1 ≤ N → ∀ (D : ℝ), 3 < D → D ≤ 5 → ClosedStringFourPointPositivity23.LevelPos k r N D",
+      "statement_sha256": "bc2da849ba6b9a72e887d23f1c1ac128f062c9985af801c467b5739bf0b7c2e1"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "d8174f75c88020526878817ec73d2870455101ba162a3c219efd8a923eac29fc",
+    "lake-manifest.json": "d16b2f936e3b40554895869f9805f0b2ce98710e13ed444c06304cf13a505a48",
+    "lakefile.toml": "7b3c8229a95b4cc032f88e23918d8fc6203339abc3ce45431b0fb1d2e419c393",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "06ef0efd0f93dbf74a9da1c2b7581f2a1e6ea66481349fe142f7666e4d8c42b2",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ClosedStringFourPointPositivity23.Allowed",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.Allowed",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.Dcrit",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.Dsup",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.Lam",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.LevelPos",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.LevelPos",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.Q",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.Q",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.amplitude_residues",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.asymptotic_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.closedBosonic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.closedTypeII",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.counting_violating_levels",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.counting_violating_levels",
+        "details": [
+          "Set.ncard",
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.critical_spin",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.critical_spin",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.excluded_levels",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.full_expansion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.largest_dimension_full_expansion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.largest_dimension_superstrings",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.leading_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.leading_law",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.one_spin_not_monotone",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.openBosonic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.openSuperstring",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.partial_wave_expansion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.partial_wave_expansion",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.per_level_critical_dimension",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.waveCoeff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ClosedStringFourPointPositivity23.waveCoeff",
+        "details": [
+          "Classical.epsilon"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "ClosedStringFourPointPositivity23.amplitude_residues": "True",
+      "ClosedStringFourPointPositivity23.asymptotic_law": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "ClosedStringFourPointPositivity23.counting_violating_levels": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "ClosedStringFourPointPositivity23.critical_dimension": "∃ (k : ℕ) (r : ℕ) (N : ℕ) (_ : k = 1 ∨ k = 2) (_ : 1 ≤ r) (_ : 2 * r + 1 ≤ N), True",
+      "ClosedStringFourPointPositivity23.critical_spin": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "ClosedStringFourPointPositivity23.excluded_levels": "∃ (k : ℕ) (r : ℕ) (N : ℕ) (_ : k = 1 ∨ k = 2) (_ : 1 ≤ r) (_ : N = 2 * r - 1 ∨ N = 2 * r) (D : ℝ) (_ : 3 < D), True",
+      "ClosedStringFourPointPositivity23.finitely_many_violations": "∃ (k : ℕ) (r : ℕ) (_ : k = 1 ∨ k = 2) (_ : 1 ≤ r), True",
+      "ClosedStringFourPointPositivity23.full_expansion": "True",
+      "ClosedStringFourPointPositivity23.largest_dimension": "∃ (k : ℕ) (r : ℕ) (N : ℕ) (_ : k = 1 ∨ k = 2) (_ : 1 ≤ r) (_ : 2 * r + 1 ≤ N), True",
+      "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "ClosedStringFourPointPositivity23.largest_dimension_full_expansion": "True",
+      "ClosedStringFourPointPositivity23.largest_dimension_superstrings": "True",
+      "ClosedStringFourPointPositivity23.leading_law": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "ClosedStringFourPointPositivity23.one_spin_not_monotone": "∃ (D : ℝ) (_ : 3 < D), True",
+      "ClosedStringFourPointPositivity23.partial_wave_expansion": "∃ (k : ℕ) (r : ℕ) (N : ℕ) (D : ℝ) (_ : 3 < D), True",
+      "ClosedStringFourPointPositivity23.per_level_critical_dimension": "True",
+      "ClosedStringFourPointPositivity23.positive_up_to_five": "∃ (k : ℕ) (r : ℕ) (N : ℕ) (_ : 1 ≤ r) (_ : 2 * r + 1 ≤ N) (D : ℝ) (_ : 3 < D) (_ : D ≤ 5), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ClosedStringFourPointPositivity23.amplitude_residues": "1919125cfe0d6dfae2d0ffb2bc94e70c98296282e9279c6eaf7eab79b31435f0",
+      "ClosedStringFourPointPositivity23.asymptotic_law": "47af93bd536c051091a1e18a3df054396b0ef4247c3ea9818b65964f18d92559",
+      "ClosedStringFourPointPositivity23.counting_violating_levels": "812808782813d82cd56321a246d32408c6c92a807d5d0a06da5ee45c4473c109",
+      "ClosedStringFourPointPositivity23.critical_dimension": "c0e4db7e37c4c183ec892bb99843d2ba312b88325f3bc4d61d66075181590ba5",
+      "ClosedStringFourPointPositivity23.critical_spin": "b54a86fa5c697e6b42c6c3e4fc4b85b65871d8dbbe725173145d889c6f743d52",
+      "ClosedStringFourPointPositivity23.excluded_levels": "178a00982a63b08e1b04d6bbe71e67e2644311bae4d72ff73cf30b394917efa4",
+      "ClosedStringFourPointPositivity23.finitely_many_violations": "bb8bd194a2fa58d48fe4ce188cf13e86d828a38859f120ad688517f51cec6ce6",
+      "ClosedStringFourPointPositivity23.full_expansion": "4add68e1345f171eec1d48cd59f72f9dfd1e23a860c18216ac0f9e11c30898a3",
+      "ClosedStringFourPointPositivity23.largest_dimension": "551eee8880e94a128479daf9a448f15e6f623a29587efbd75bd35691fad0be0f",
+      "ClosedStringFourPointPositivity23.largest_dimension_asymptotic_law": "839895a9e87d83a37e4fe1b0522137d98a3eb95c3559fa9919d75c13bc9bc974",
+      "ClosedStringFourPointPositivity23.largest_dimension_full_expansion": "f10f38e8958528c4b0bf4045f2b093fd9b818712b01e11a2d8e0c572972635f0",
+      "ClosedStringFourPointPositivity23.largest_dimension_superstrings": "08ac448aa5d0b68c3b786aafcc7ab55a93e4860ee8c047768fe72de16690519f",
+      "ClosedStringFourPointPositivity23.leading_law": "2ac5bbc68c925eec8f2b74103d4d39ade7da65045e82ac3ca123a4d59cb1519c",
+      "ClosedStringFourPointPositivity23.one_spin_not_monotone": "0bbc73c414eb877673ab52894be4413c48bf2bd0132b6b580e9f4c56e4ca06fd",
+      "ClosedStringFourPointPositivity23.partial_wave_expansion": "cf5196c56d3aa267aeb57c8b067116d260e0605df1c43da320d3dd088180d302",
+      "ClosedStringFourPointPositivity23.per_level_critical_dimension": "5af5f22852319238dd001775cd335b4cf033e1db9dc47d94b40203fd5efc0d7b",
+      "ClosedStringFourPointPositivity23.positive_up_to_five": "bc2da849ba6b9a72e887d23f1c1ac128f062c9985af801c467b5739bf0b7c2e1"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ClosedStringFourPointPositivity23"
+}
